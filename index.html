@@ -1,691 +1,1327 @@
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>zhr444 | Портфолио</title>
-<meta name="description" content="Портфолио zhr444 — проекты, стримы и контакты">
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: { sans: ['Inter', 'sans-serif'] },
-        colors: {
-          primary:   '#8b5cf6',
-          secondary: '#3b82f6',
-          dark:      '#0f172a',
-          darker:    '#020617',
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zhr444 — Портфолио и проекты</title>
+  <meta name="description" content="Портфолио zhr444: веб-приложения, CRM-системы, утилиты и браузерные игры на JavaScript, HTML/CSS и C#." />
+  <meta name="theme-color" content="#070b14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="zhr444 — Портфолио и проекты" />
+  <meta property="og:description" content="Все публичные проекты zhr444 на GitHub: веб-приложения, утилиты, игры и C#-разработки." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='34'%3EZ%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: '#6366f1',
+            secondary: '#3b82f6',
+          }
         }
       }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --text-main: #e2e8f0;
+      --card-bg: rgba(15, 23, 42, 0.65);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --header-bg: rgba(2, 6, 23, 0.78);
+      --muted-bg: rgba(15, 23, 42, 0.9);
+      --muted-border: rgba(51, 65, 85, 0.8);
     }
-  }
-</script>
 
-<style>
-  body {
-    font-family: 'Inter', sans-serif;
-    background-color: #020617;
-    color: #f8fafc;
-  }
-  .gradient-text {
-    background: linear-gradient(to right, #8b5cf6, #3b82f6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .blob { animation: blob 7s infinite; }
-  .animation-delay-2000 { animation-delay: 2s; }
-  .animation-delay-4000 { animation-delay: 4s; }
-  @keyframes blob {
-    0%   { transform: translate(0,0) scale(1); }
-    33%  { transform: translate(30px,-50px) scale(1.1); }
-    66%  { transform: translate(-20px,20px) scale(0.9); }
-    100% { transform: translate(0,0) scale(1); }
-  }
+    body.light-theme {
+      --bg-main: #f8fafc;
+      --text-main: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(148, 163, 184, 0.35);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --muted-bg: rgba(241, 245, 249, 0.95);
+      --muted-border: rgba(203, 213, 225, 0.9);
+    }
 
-  .clock-time {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum";
-    letter-spacing: -0.02em;
-  }
-  .clock-time .sec {
-    font-size: 0.62em;
-    color: #8b5cf6;
-    margin-left: 1px;
-  }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-  .lang-btn { transition: all .2s ease; }
-  .lang-btn.active {
-    background: linear-gradient(to right, #8b5cf6, #3b82f6);
-    color: #fff;
-    box-shadow: 0 4px 14px -4px rgba(139,92,246,.55);
-  }
+    body.light-theme .text-white { color: #0f172a !important; }
+    body.light-theme .text-slate-200 { color: #1e293b !important; }
+    body.light-theme .text-slate-300 { color: #334155 !important; }
+    body.light-theme .text-slate-400 { color: #475569 !important; }
+    body.light-theme .text-slate-500 { color: #64748b !important; }
+    body.light-theme .bg-slate-900,
+    body.light-theme .bg-slate-900\/80,
+    body.light-theme .bg-slate-900\/90,
+    body.light-theme .bg-slate-800\/90 {
+      background-color: #f1f5f9 !important;
+    }
+    body.light-theme .bg-slate-950\/75,
+    body.light-theme .bg-slate-950\/95 {
+      background-color: var(--header-bg) !important;
+    }
+    body.light-theme .border-slate-800,
+    body.light-theme .border-slate-800\/60,
+    body.light-theme .border-slate-800\/70,
+    body.light-theme .border-slate-800\/80,
+    body.light-theme .border-slate-700\/70,
+    body.light-theme .border-slate-700\/80 {
+      border-color: rgba(203, 213, 225, 0.85) !important;
+    }
+    body.light-theme .blob { opacity: 0.12; }
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .7s ease, transform .7s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.08); }
+      66% { transform: translate(-25px, 25px) scale(0.95); }
+    }
 
-  section { scroll-margin-top: 90px; }
+    .blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      animation: blobFloat 18s ease-in-out infinite;
+    }
 
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #020617; }
-  ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; }
-  ::-webkit-scrollbar-thumb:hover { background: #334155; }
-</style>
+    .blob-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #6366f1, transparent 70%);
+      top: -120px; left: -100px;
+    }
+
+    .blob-2 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #3b82f6, transparent 70%);
+      top: 35%; right: -140px;
+      animation-delay: -6s;
+    }
+
+    .blob-3 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #a855f7, transparent 70%);
+      bottom: -120px; left: 25%;
+      animation-delay: -12s;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(99, 102, 241, 0.25);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #38bdf8 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
+<body class="min-h-screen relative selection:bg-indigo-500/30 selection:text-indigo-200">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
 
-<body class="antialiased overflow-x-hidden selection:bg-primary selection:text-white">
-
-<!-- ==================== NAV ==================== -->
-<nav class="fixed w-full z-50 top-0 backdrop-blur-md bg-dark/80 border-b border-gray-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-20">
-
-      <a href="#home" class="flex items-center cursor-pointer">
-        <i class="fa-solid fa-terminal text-primary text-2xl mr-2"></i>
-        <span class="font-bold text-2xl tracking-tight">
-          <span class="gradient-text">zhr</span>444
+  <!-- Навигация -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-slate-950/75 backdrop-blur-xl">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-white shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center text-sm text-white shadow-lg shadow-indigo-500/25">
+          Z
         </span>
+        <span>zhr444</span>
       </a>
 
-      <div class="hidden lg:flex items-center space-x-8">
-        <a href="#projects" class="text-gray-300 hover:text-white transition-colors" data-i18n="nav_projects">Проекты</a>
-        <a href="#about"    class="text-gray-300 hover:text-white transition-colors" data-i18n="nav_about">Обо мне</a>
-        <a href="#contact"  class="text-gray-300 hover:text-white transition-colors" data-i18n="nav_contact">Контакты</a>
-
-        <div class="flex items-center space-x-3 pl-6 border-l border-gray-800">
-          <i class="fa-regular fa-clock text-primary"></i>
-          <div class="leading-tight">
-            <div class="clock-time text-white font-bold text-base">
-              <span id="clockHm">--:--</span><span class="sec" id="clockSec">:--</span>
-            </div>
-            <div class="text-[11px] text-gray-500" id="clockDate">—</div>
-          </div>
-        </div>
-
-        <div class="flex items-center bg-gray-900 border border-gray-800 rounded-full p-1">
-          <button class="lang-btn active text-xs font-bold px-3 py-1 rounded-full text-gray-400" data-lang="ru">RU</button>
-          <button class="lang-btn text-xs font-bold px-3 py-1 rounded-full text-gray-400" data-lang="en">EN</button>
-        </div>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-white transition-colors">Проекты</a>
+        <a href="#about" data-i18n="nav_about" class="hover:text-white transition-colors">О себе</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-white transition-colors">Контакты</a>
       </div>
 
-      <div class="lg:hidden flex items-center space-x-3">
-        <div class="clock-time text-white font-bold text-sm">
-          <span id="clockHmMobile">--:--</span>
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <div id="liveClock" class="hidden sm:flex items-center gap-1.5 text-xs font-mono text-slate-400 bg-slate-900/80 border border-slate-800 px-2.5 py-1.5 rounded-lg">
+          <i class="fa-regular fa-clock text-indigo-400"></i>
+          <span>00:00:00</span>
         </div>
-        <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
-          <i class="fa-solid fa-bars text-2xl"></i>
+
+        <button
+          id="themeToggle"
+          type="button"
+          class="w-9 h-8 rounded-lg flex items-center justify-center text-xs bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-colors cursor-pointer"
+          aria-label="Toggle theme"
+        >
+          <i class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+
+        <button
+          id="langToggle"
+          type="button"
+          class="px-3 h-8 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-colors cursor-pointer"
+          aria-label="Switch language"
+        >
+          EN
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors"
+          aria-label="Menu"
+        >
+          <i class="fa-solid fa-bars"></i>
         </button>
       </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800/70 bg-slate-950/95 px-4 py-3 space-y-2 text-sm font-medium text-slate-300">
+      <a href="#projects" data-i18n="nav_projects" class="block py-1.5 hover:text-white">Проекты</a>
+      <a href="#about" data-i18n="nav_about" class="block py-1.5 hover:text-white">О себе</a>
+      <a href="#contact" data-i18n="nav_contact" class="block py-1.5 hover:text-white">Контакты</a>
     </div>
-  </div>
+  </header>
 
-  <div id="mobile-menu" class="hidden lg:hidden bg-darker border-b border-gray-800 absolute w-full">
-    <div class="px-4 py-4 space-y-1 flex flex-col items-center">
-      <div class="w-full flex justify-between items-center px-3 py-2 mb-2 border-b border-gray-800">
-        <div class="leading-tight">
-          <div class="clock-time text-white font-bold text-base">
-            <span id="clockHmMobile2">--:--</span><span class="sec" id="clockSecMobile">:--</span>
-          </div>
-          <div class="text-[11px] text-gray-500" id="clockDateMobile">—</div>
-        </div>
-        <div class="flex items-center bg-gray-900 border border-gray-800 rounded-full p-1">
-          <button class="lang-btn active text-xs font-bold px-3 py-1 rounded-full text-gray-400" data-lang="ru">RU</button>
-          <button class="lang-btn text-xs font-bold px-3 py-1 rounded-full text-gray-400" data-lang="en">EN</button>
-        </div>
-      </div>
-      <a href="#projects" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 text-base font-medium w-full text-center" data-i18n="nav_projects">Проекты</a>
-      <a href="#about"    class="mobile-link text-gray-300 hover:text-white block px-3 py-2 text-base font-medium w-full text-center" data-i18n="nav_about">Обо мне</a>
-      <a href="#contact"  class="mobile-link text-gray-300 hover:text-white block px-3 py-2 text-base font-medium w-full text-center" data-i18n="nav_contact">Контакты</a>
-    </div>
-  </div>
-</nav>
-
-<!-- ==================== HERO ==================== -->
-<section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-  <div class="absolute top-0 -left-4 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-2xl opacity-20 blob"></div>
-  <div class="absolute top-0 -right-4 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-2xl opacity-20 blob animation-delay-2000"></div>
-  <div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-2xl opacity-20 blob animation-delay-4000"></div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-    <div class="text-center md:text-left md:flex items-center justify-between gap-12">
-
-      <div class="md:w-1/2 mb-12 md:mb-0">
-        <div class="inline-block px-4 py-1.5 rounded-full border border-gray-700 bg-gray-800/50 text-sm font-semibold text-gray-300 mb-6 backdrop-blur-sm">
-          <span class="flex items-center">
-            <span class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></span>
-            <span data-i18n="status">Открыт к проектам</span>
-          </span>
-        </div>
-
-        <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight" id="heroTitle"></h1>
-
-        <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto md:mx-0" id="heroSubtitle"></p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4" id="heroButtons"></div>
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- Hero -->
+    <section id="home" class="pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="hero_status">Открыт к проектам</span>
       </div>
 
-      <div class="md:w-1/2 flex justify-center relative">
-        <div class="relative w-full max-w-md aspect-square rounded-2xl bg-gradient-to-tr from-gray-800 to-gray-900 border border-gray-700 shadow-2xl flex items-center justify-center overflow-hidden transform md:rotate-3 hover:rotate-0 transition-transform duration-500">
-          <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
-          <i class="fa-solid fa-code text-9xl text-gray-700 opacity-50 drop-shadow-2xl"></i>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-5 leading-tight">
+        <span data-i18n="hero_greeting">Привет, я</span>
+        <span class="gradient-text">zhr444</span>
+      </h1>
 
-          <div class="absolute top-10 -left-6 bg-gray-800 p-4 rounded-xl border border-gray-700 shadow-lg flex items-center space-x-3 transform -rotate-6 animate-bounce" style="animation-duration: 3s;">
-            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-              <i class="fa-solid fa-laptop-code"></i>
-            </div>
-            <div>
-              <p class="text-sm font-bold text-white">Web</p>
-              <p class="text-xs text-gray-400" data-i18n="float_dev_sub">Разработка</p>
-            </div>
-          </div>
+      <p data-i18n="hero_subtitle" class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
+        Создаю веб-приложения, интерактивные инструменты, браузерные игры и десктопные утилиты на JavaScript, HTML/CSS и C#.
+      </p>
 
-          <div class="absolute bottom-10 -right-6 bg-gray-800 p-4 rounded-xl border border-gray-700 shadow-lg flex items-center space-x-3 transform rotate-6 animate-bounce" style="animation-duration: 4s;">
-            <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400">
-              <i class="fa-brands fa-youtube"></i>
-            </div>
-            <div>
-              <p class="text-sm font-bold text-white">YouTube</p>
-              <p class="text-xs text-gray-400" data-i18n="float_stream">Стримы</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ==================== PROJECTS ==================== -->
-<section id="projects" class="py-24 bg-dark">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-      <div class="inline-flex items-center text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-        <i class="fa-solid fa-cube mr-2"></i><span data-i18n="section_projects">Проекты</span>
-      </div>
-      <h2 class="text-3xl md:text-5xl font-bold mb-6" id="projectsTitle"></h2>
-      <p class="text-gray-400 text-lg" data-i18n="projects_subtitle">Открытые исходники, инструменты и эксперименты.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid"></div>
-  </div>
-</section>
-
-<!-- ==================== ABOUT ==================== -->
-<section id="about" class="py-24 relative overflow-hidden">
-  <div class="absolute top-1/3 -right-20 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-10 blob"></div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-      <div class="inline-flex items-center text-secondary font-semibold text-sm uppercase tracking-widest mb-4">
-        <i class="fa-regular fa-user mr-2"></i><span data-i18n="section_about">Обо мне</span>
-      </div>
-      <h2 class="text-3xl md:text-5xl font-bold mb-6" id="aboutTitle"></h2>
-      <p class="text-gray-400 text-lg" data-i18n="about_subtitle">Немного о том, чем я занимаюсь.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="aboutGrid"></div>
-  </div>
-</section>
-
-<!-- ==================== CONTACT ==================== -->
-<section id="contact" class="py-24 relative overflow-hidden">
-  <div class="absolute inset-0 bg-gradient-to-b from-dark to-darker"></div>
-  <div class="absolute top-0 left-1/4 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 blob"></div>
-
-  <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
-    <div class="inline-flex items-center text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-      <i class="fa-regular fa-paper-plane mr-2"></i><span data-i18n="section_contact">Контакты</span>
-    </div>
-    <h2 class="text-4xl md:text-5xl font-bold mb-8" id="contactTitle"></h2>
-    <p class="text-xl text-gray-400 mb-12" data-i18n="contact_subtitle">Найди меня на этих платформах.</p>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6" id="contactGrid"></div>
-  </div>
-</section>
-
-<!-- ==================== FOOTER ==================== -->
-<footer class="bg-darker border-t border-gray-900 pt-16 pb-8 text-gray-400">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row justify-between items-center">
-      <div class="flex items-center mb-4 md:mb-0">
-        <i class="fa-solid fa-terminal text-primary text-2xl mr-2"></i>
-        <span class="font-bold text-xl text-white"><span class="gradient-text">zhr</span>444</span>
-      </div>
-
-      <div class="flex space-x-6 mb-4 md:mb-0">
-        <a href="https://github.com/zhr444" class="hover:text-white transition-colors" aria-label="GitHub"><i class="fa-brands fa-github text-xl"></i></a>
-        <a href="https://vk.ru/zhr_blog" class="hover:text-white transition-colors" aria-label="VK"><i class="fa-brands fa-vk text-xl"></i></a>
-        <a href="https://youtube.com/@zhr-444" class="hover:text-white transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube text-xl"></i></a>
-      </div>
-    </div>
-
-    <div class="mt-8 pt-8 border-t border-gray-900 text-center md:text-left text-sm flex flex-col md:flex-row justify-between">
-      <p>© <span id="year"></span> zhr444. <span data-i18n="footer_rights">Все права защищены.</span></p>
-      <div class="mt-4 md:mt-0">
-        <span data-i18n="footer_made">Сделано на GitHub Pages</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script>
-/* =========================================================
-   ДАННЫЕ
-   ---------------------------------------------------------
-   Поле "site" — ссылка на живой сайт проекта (GitHub Pages).
-   Если сайта нет — оставь null, и кнопка «Демо» не появится.
-   ========================================================= */
-const DATA = {
-  name: "zhr444",
-  github: "zhr444",
-
-  projects: [
-    {
-      name: "DiaLog",
-      url: "https://github.com/zhr444/DiaLog",
-      site: null,
-      language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-      description: { ru: "Веб-приложение для ведения диалогов и логов.", en: "Web app for keeping dialogues and logs." }
-    },
-    {
-      name: "password-generator",
-      url: "https://github.com/zhr444/password-generator",
-      site: "https://zhr444.github.io/password-generator/",
-      language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-      description: { ru: "Генератор паролей с настройками сложности.", en: "Password generator with complexity options." }
-    },
-    {
-      name: "stream-pomodoro",
-      url: "https://github.com/zhr444/stream-pomodoro",
-      site: "https://zhr444.github.io/stream-pomodoro/",
-      language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-      description: { ru: "Помодоро-таймер для стримов.", en: "Pomodoro timer for streams." }
-    },
-    {
-      name: "Format_Converter",
-      url: "https://github.com/zhr444/Format_Converter",
-      site: null,
-      language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-      description: { ru: "Конвертер форматов файлов.", en: "File format converter." }
-    },
-    {
-      name: "Task-Tracker",
-      url: "https://github.com/zhr444/Task-Tracker",
-      site: "https://zhr444.github.io/Task-Tracker/",
-      language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-      description: { ru: "Трекер задач для повседневного использования.", en: "Task tracker for everyday use." }
-    },
-    {
-      name: "retro-hub",
-      url: "https://github.com/zhr444/retro-hub",
-      site: "https://zhr444.github.io/retro-hub/",
-      language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-      description: { ru: "Хаб в ретро-стиле.", en: "Retro-styled hub." }
-    },
-    {
-      name: "todo-list",
-      url: "https://github.com/zhr444/todo-list",
-      site: "https://zhr444.github.io/todo-list/",
-      language: "JavaScript", languageColor: "#f1e05a", stars: 0,
-      description: { ru: "Простой список задач.", en: "Simple to-do list." }
-    },
-    {
-      name: "The-development-simulator",
-      url: "https://github.com/zhr444/The-development-simulator",
-      site: "https://zhr444.github.io/The-development-simulator/",
-      language: "HTML", languageColor: "#e34c26", stars: 0,
-      description: { ru: "Симулятор процесса разработки.", en: "A development process simulator." }
-    },
-    {
-      name: "website-project-github.io",
-      url: "https://github.com/zhr444/website-project-github.io",
-      site: "https://zhr444.github.io/website-project-github.io/",
-      language: "HTML", languageColor: "#e34c26", stars: 0,
-      description: { ru: "Учебный веб-проект, опубликованный на GitHub Pages.", en: "A learning web project published on GitHub Pages." }
-    },
-  ],
-
-  contacts: [
-    { name: "GitHub",    url: "https://github.com/zhr444",    icon: "fa-brands fa-github",  color: "primary"   },
-    { name: "ВКонтакте", url: "https://vk.ru/zhr_blog",       icon: "fa-brands fa-vk",      color: "secondary" },
-    { name: "YouTube",   url: "https://youtube.com/@zhr-444", icon: "fa-brands fa-youtube", color: "red-500"   },
-  ],
-};
-
-/* =========================================================
-   ПЕРЕВОДЫ
-   ========================================================= */
-const I18N = {
-  ru: {
-    status: "Открыт к проектам",
-    nav_projects: "Проекты",
-    nav_about: "Обо мне",
-    nav_contact: "Контакты",
-    section_projects: "Проекты",
-    section_about: "Обо мне",
-    section_contact: "Контакты",
-    footer_rights: "Все права защищены.",
-    footer_made: "Сделано на GitHub Pages",
-    float_dev_sub: "Разработка",
-    float_stream: "Стримы",
-
-    hero_title: 'Привет, я <span class="gradient-text">zhr444</span>.',
-    hero_subtitle: "Разработчик и стример. Создаю веб-проекты и инструменты, веду трансляции на YouTube. Здесь — мои работы и ссылки.",
-    hero_btn_github: "Мой GitHub",
-    hero_btn_youtube: "Смотреть стримы",
-    hero_btn_contact: "Связаться",
-
-    projects_title: 'Мои <span class="gradient-text">проекты</span>',
-    projects_subtitle: "Открытые исходники, инструменты и эксперименты.",
-
-    btn_code: "Код",
-    btn_demo: "Демо",
-
-    about_title: 'Немного <span class="gradient-text">обо мне</span>',
-    about_subtitle: "Немного о том, чем я занимаюсь.",
-    about_cards: [
-      {
-        icon: "fa-solid fa-code",
-        color: "primary",
-        title: "Разработка",
-        text: "Создаю веб-проекты и инструменты — от небольших утилит до полноценных приложений. Открыт к новым идеям и коллаборациям."
-      },
-      {
-        icon: "fa-solid fa-tower-broadcast",
-        color: "secondary",
-        title: "Стримы",
-        text: "Веду трансляции на YouTube: Minecraft (битвы строителей, bed wars, murder mystery) и другие игры."
-      },
-      {
-        icon: "fa-solid fa-handshake",
-        color: "pink-500",
-        title: "Сотрудничество",
-        text: "Открыт к сотрудничеству и новым идеям. Связаться можно через ВКонтакте или GitHub."
-      },
-    ],
-
-    contact_title: 'Давай <span class="gradient-text">свяжемся</span>',
-    contact_subtitle: "Найди меня на этих платформах.",
-  },
-
-  en: {
-    status: "Open to projects",
-    nav_projects: "Projects",
-    nav_about: "About",
-    nav_contact: "Contacts",
-    section_projects: "Projects",
-    section_about: "About",
-    section_contact: "Contacts",
-    footer_rights: "All rights reserved.",
-    footer_made: "Built with GitHub Pages",
-    float_dev_sub: "Development",
-    float_stream: "Streams",
-
-    hero_title: 'Hi, I\'m <span class="gradient-text">zhr444</span>.',
-    hero_subtitle: "Developer and streamer. I build web projects and tools, and stream on YouTube. Here you'll find my work and links.",
-    hero_btn_github: "My GitHub",
-    hero_btn_youtube: "Watch streams",
-    hero_btn_contact: "Get in touch",
-
-    projects_title: 'My <span class="gradient-text">projects</span>',
-    projects_subtitle: "Open source, tools and experiments.",
-
-    btn_code: "Code",
-    btn_demo: "Demo",
-
-    about_title: 'A bit <span class="gradient-text">about me</span>',
-    about_subtitle: "A short intro about what I do.",
-    about_cards: [
-      {
-        icon: "fa-solid fa-code",
-        color: "primary",
-        title: "Development",
-        text: "I build web projects and tools — from small utilities to full-fledged apps. Open to new ideas and collaborations."
-      },
-      {
-        icon: "fa-solid fa-tower-broadcast",
-        color: "secondary",
-        title: "Streams",
-        text: "I stream on YouTube: Minecraft (build battles, bed wars, murder mystery) and other games."
-      },
-      {
-        icon: "fa-solid fa-handshake",
-        color: "pink-500",
-        title: "Collaboration",
-        text: "Open to collaboration and new ideas. Reach me on VK or GitHub."
-      },
-    ],
-
-    contact_title: 'Let\'s <span class="gradient-text">get in touch</span>',
-    contact_subtitle: "Find me on these platforms.",
-  },
-};
-
-/* =========================================================
-   СОСТОЯНИЕ
-   ========================================================= */
-const state = {
-  lang: localStorage.getItem("lang")
-    || (navigator.language && navigator.language.startsWith("ru") ? "ru" : "en"),
-};
-
-const $  = (s) => document.querySelector(s);
-const $$ = (s) => document.querySelectorAll(s);
-
-/* =========================================================
-   ЧАСЫ
-   ========================================================= */
-function tickClock() {
-  const now = new Date();
-  const locale = state.lang === "ru" ? "ru-RU" : "en-US";
-
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  const ss = String(now.getSeconds()).padStart(2, "0");
-
-  const timeHm  = `${hh}:${mm}`;
-  const timeSec = `:${ss}`;
-
-  ["#clockHm", "#clockHmMobile", "#clockHmMobile2"].forEach(sel => {
-    const el = $(sel); if (el) el.textContent = timeHm;
-  });
-  ["#clockSec", "#clockSecMobile"].forEach(sel => {
-    const el = $(sel); if (el) el.textContent = timeSec;
-  });
-
-  const dateStr = now.toLocaleDateString(locale, {
-    weekday: "short", day: "numeric", month: "short", year: "numeric"
-  });
-  ["#clockDate", "#clockDateMobile"].forEach(sel => {
-    const el = $(sel); if (el) el.textContent = dateStr;
-  });
-}
-
-/* =========================================================
-   РЕНДЕР
-   ========================================================= */
-function render() {
-  const t = I18N[state.lang];
-  document.documentElement.lang = state.lang;
-
-  $$("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (t[key] !== undefined && typeof t[key] === "string") el.textContent = t[key];
-  });
-
-  $("#heroTitle").innerHTML = t.hero_title;
-  $("#heroSubtitle").textContent = t.hero_subtitle;
-
-  $("#heroButtons").innerHTML = `
-    <a href="https://github.com/${DATA.github}" target="_blank" rel="noopener"
-       class="w-full sm:w-auto bg-primary hover:bg-violet-600 text-white px-8 py-4 rounded-full font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-primary/30 text-center flex items-center justify-center">
-      <i class="fa-brands fa-github mr-2"></i>${t.hero_btn_github}
-    </a>
-    <a href="https://youtube.com/@zhr-444" target="_blank" rel="noopener"
-       class="w-full sm:w-auto bg-transparent border border-gray-600 hover:border-gray-400 text-white px-8 py-4 rounded-full font-bold transition-all hover:bg-gray-800 text-center flex items-center justify-center">
-      <i class="fa-brands fa-youtube mr-2"></i>${t.hero_btn_youtube}
-    </a>
-    <a href="#contact"
-       class="w-full sm:w-auto bg-transparent border border-gray-600 hover:border-gray-400 text-white px-8 py-4 rounded-full font-bold transition-all hover:bg-gray-800 text-center flex items-center justify-center">
-      <i class="fa-regular fa-paper-plane mr-2"></i>${t.hero_btn_contact}
-    </a>
-  `;
-
-  $("#projectsTitle").innerHTML = t.projects_title;
-  $("#aboutTitle").innerHTML    = t.about_title;
-  $("#contactTitle").innerHTML  = t.contact_title;
-
-  // Проекты — карточка с двумя кнопками (Код / Демо)
-  $("#projectsGrid").innerHTML = DATA.projects.map((p, i) => {
-    const hasSite = !!p.site;
-    return `
-    <div class="reveal group bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:-translate-y-2 hover:border-primary/60 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 flex flex-col"
-         style="transition-delay: ${i * 60}ms;">
-
-      <div class="flex items-start justify-between mb-5">
-        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
-          <i class="fa-solid fa-folder-open text-xl text-primary group-hover:text-white transition-colors duration-300"></i>
-        </div>
-        ${hasSite ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/30">
-          <i class="fa-solid fa-circle text-[6px] mr-1 align-middle"></i>live
-        </span>` : ""}
-      </div>
-
-      <h3 class="text-lg font-bold mb-2 text-white break-all">${p.name}</h3>
-      <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">${p.description[state.lang] || p.description.ru}</p>
-
-      <div class="flex items-center justify-between text-xs text-gray-500 pb-4 border-b border-gray-800">
-        <span class="flex items-center">
-          <span class="w-2.5 h-2.5 rounded-full mr-2" style="background:${p.languageColor}"></span>
-          ${p.language}
-        </span>
-        <span class="flex items-center"><i class="fa-regular fa-star mr-1 text-yellow-500"></i>${p.stars}</span>
-      </div>
-
-      <div class="flex items-center gap-2 pt-4">
-        <a href="${p.url}" target="_blank" rel="noopener"
-           class="flex-1 flex items-center justify-center text-xs font-semibold py-2.5 rounded-lg border border-gray-700 text-gray-300 hover:border-primary hover:text-primary hover:bg-primary/5 transition-all">
-          <i class="fa-brands fa-github mr-2"></i>${t.btn_code}
+      <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all"
+        >
+          <i class="fa-solid fa-layer-group"></i>
+          <span data-i18n="hero_cta_projects">Смотреть проекты</span>
         </a>
-        ${hasSite ? `
-          <a href="${p.site}" target="_blank" rel="noopener"
-             class="flex-1 flex items-center justify-center text-xs font-semibold py-2.5 rounded-lg bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 transition-opacity shadow-lg shadow-primary/20">
-            <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>${t.btn_demo}
-          </a>
-        ` : ""}
+        <a
+          href="https://github.com/zhr444"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 font-semibold text-sm transition-all"
+        >
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
       </div>
+
+      <!-- KPI статистика -->
+      <div id="heroStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-3xl mx-auto"></div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects" class="py-14 border-t border-slate-800/60">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 data-i18n="projects_title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Проекты</h2>
+            <span id="syncStatus" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-slate-400"></span>
+          </div>
+          <p data-i18n="projects_subtitle" class="text-slate-400 text-sm sm:text-base mt-1.5">
+            Все публичные разработки и эксперименты из моего GitHub.
+          </p>
+        </div>
+
+        <!-- Фильтр по языку -->
+        <div class="flex flex-wrap items-center gap-2" id="filterBar">
+          <button type="button" data-lang="all" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors cursor-pointer" data-i18n="filter_all_langs">
+            Все
+          </button>
+          <button type="button" data-lang="JavaScript" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer">
+            JavaScript
+          </button>
+          <button type="button" data-lang="HTML" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer">
+            HTML
+          </button>
+          <button type="button" data-lang="C#" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer">
+            C#
+          </button>
+        </div>
+      </div>
+
+      <!-- Категории -->
+      <div class="flex flex-wrap items-center gap-2 mb-5" id="catFilterBar">
+        <button type="button" data-cat="all" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition-colors cursor-pointer" data-i18n="cat_all">
+          Все категории
+        </button>
+        <button type="button" data-cat="apps" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_apps">
+          Веб-приложения и CRM
+        </button>
+        <button type="button" data-cat="utils" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_utils">
+          Утилиты
+        </button>
+        <button type="button" data-cat="games" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_games">
+          Игры
+        </button>
+        <button type="button" data-cat="experiments" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_experiments">
+          Эксперименты
+        </button>
+      </div>
+
+      <!-- Поиск + Сортировка + Счётчик -->
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+          <div class="relative w-full sm:max-w-xs">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+            <input
+              id="projectSearch"
+              type="text"
+              placeholder="Поиск по названию или стеку..."
+              data-i18n-placeholder="search_placeholder"
+              class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+            />
+          </div>
+
+          <select
+            id="projectSort"
+            aria-label="Sort projects"
+            class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-300 focus:outline-none focus:border-indigo-500 cursor-pointer"
+          >
+            <option value="featured" data-i18n="sort_featured">Сначала избранные</option>
+            <option value="demo" data-i18n="sort_demo">Сначала с демо</option>
+            <option value="stars" data-i18n="sort_stars">По звёздам</option>
+            <option value="name" data-i18n="sort_name">По алфавиту (A–Z)</option>
+          </select>
+        </div>
+
+        <div id="projectCount" class="text-xs font-medium text-slate-400 shrink-0"></div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <div id="showMoreWrap" class="mt-8 text-center hidden">
+        <button
+          id="toggleShowAllBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 text-sm font-semibold transition-colors cursor-pointer"
+        ></button>
+      </div>
+    </section>
+
+    <!-- О себе и стек -->
+    <section id="about" class="py-14 border-t border-slate-800/60">
+      <div class="mb-8">
+        <h2 data-i18n="about_title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">О себе</h2>
+        <p data-i18n="about_subtitle" class="text-slate-400 text-sm sm:text-base mt-1.5">
+          Направления, технологии и подход к разработке.
+        </p>
+      </div>
+
+      <div id="aboutGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8"></div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <h3 data-i18n="stack_title" class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Используемый стек</h3>
+        <div id="techStackList" class="flex flex-wrap gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="py-14 border-t border-slate-800/60">
+      <div class="mb-8">
+        <h2 data-i18n="contact_title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Контакты</h2>
+        <p data-i18n="contact_subtitle" class="text-slate-400 text-sm sm:text-base mt-1.5">
+          Связаться со мной и посмотреть другие площадки можно здесь.
+        </p>
+      </div>
+
+      <div id="contactGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-800/70 mt-10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>© <span id="footerYear"></span> zhr444. <span data-i18n="footer_rights">Все проекты открыты на GitHub.</span></p>
+      <div id="footerLinks" class="flex items-center gap-5"></div>
     </div>
-    `;
-  }).join("");
+  </footer>
 
-  $("#aboutGrid").innerHTML = t.about_cards.map((c, i) => `
-    <div class="reveal bg-gray-900 border border-gray-800 rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group"
-         style="transition-delay: ${i * 120}ms;">
-      <div class="w-14 h-14 rounded-xl bg-${c.color}/10 flex items-center justify-center mb-6 group-hover:bg-${c.color} transition-colors duration-300">
-        <i class="${c.icon} text-2xl text-${c.color} group-hover:text-white transition-colors duration-300"></i>
-      </div>
-      <h3 class="text-xl font-bold mb-4 text-white">${c.title}</h3>
-      <p class="text-gray-400 leading-relaxed">${c.text}</p>
+  <!-- Модальное окно проекта -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-lg rounded-2xl p-6 relative shadow-2xl border border-slate-700/80">
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        aria-label="Close modal"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modalContent"></div>
     </div>
-  `).join("");
+  </div>
 
-  $("#contactGrid").innerHTML = DATA.contacts.map((c, i) => `
-    <a href="${c.url}" target="_blank" rel="noopener"
-       class="reveal group bg-gray-900 border border-gray-800 rounded-2xl p-8 hover:-translate-y-2 hover:border-${c.color}/60 transition-all duration-300 flex flex-col items-center"
-       style="transition-delay: ${i * 100}ms;">
-      <div class="w-14 h-14 rounded-xl bg-${c.color}/10 flex items-center justify-center mb-4 group-hover:bg-${c.color} transition-colors duration-300">
-        <i class="${c.icon} text-2xl text-${c.color} group-hover:text-white transition-colors duration-300"></i>
-      </div>
-      <div class="text-white font-bold group-hover:text-${c.color} transition-colors">${c.name}</div>
-    </a>
-  `).join("");
+  <!-- Кнопка Наверх -->
+  <button
+    id="backToTop"
+    type="button"
+    class="fixed bottom-6 right-6 z-40 hidden w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 items-center justify-center transition-all cursor-pointer"
+    aria-label="Back to top"
+  >
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
-  $("#year").textContent = new Date().getFullYear();
+  <!-- Toast уведомление -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-indigo-500/40 text-slate-100 text-xs font-medium shadow-xl"></div>
 
-  $$(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+  <script>
+    const DATA = {
+      name: "zhr444",
+      github: "zhr444",
 
-  tickClock();
-  initReveal();
-}
+      projects: [
+        {
+          name: "OfficeManager",
+          url: "https://github.com/zhr444/OfficeManager",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "apps", featured: true,
+          stack: ["HTML5", "CSS3", "JavaScript", "Mini-CRM"],
+          description: { ru: "DiaLog Workspace — корпоративная mini-CRM для управления офисом, задачами и аналитики.", en: "DiaLog Workspace — corporate mini-CRM for office management, tasks, and analytics." }
+        },
+        {
+          name: "StudyPlanner",
+          url: "https://github.com/zhr444/StudyPlanner",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "apps", featured: true,
+          stack: ["ASP.NET Core 8", "PostgreSQL", "Tailwind CSS", "JS"],
+          description: { ru: "Full-stack система управления учебными задачами и дедлайнами (ASP.NET Core + PostgreSQL).", en: "Full-stack academic task and deadline management system (ASP.NET Core + PostgreSQL)." }
+        },
+        {
+          name: "FinFlow_Project",
+          url: "https://github.com/zhr444/FinFlow_Project",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "apps", featured: true,
+          stack: ["JavaScript", "REST API", "Frontend + Backend"],
+          description: { ru: "Full-stack веб-приложение для учёта и отслеживания личных финансов.", en: "Full-stack web application for tracking personal finances." }
+        },
+        {
+          name: "DiaLog",
+          url: "https://github.com/zhr444/DiaLog",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          category: "apps", featured: true,
+          stack: ["JavaScript", "HTML5", "CSS3"],
+          description: { ru: "Веб-приложение для ведения диалогов и логов.", en: "Web app for keeping dialogues and logs." }
+        },
+        {
+          name: "MiniCRM",
+          url: "https://github.com/zhr444/MiniCRM",
+          site: null,
+          language: "C#", languageColor: "#178600", stars: 0,
+          category: "apps", featured: true,
+          stack: ["C#", "ASP.NET", "wwwroot"],
+          description: { ru: "Лёгкое full-stack веб-приложение для управления базой клиентов на C# / ASP.NET.", en: "Lightweight full-stack client management web app built with C# / ASP.NET." }
+        },
+        {
+          name: "password-generator",
+          url: "https://github.com/zhr444/password-generator",
+          site: "https://zhr444.github.io/password-generator/",
+          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          category: "utils", featured: true,
+          stack: ["JavaScript", "HTML5", "GitHub Pages"],
+          description: { ru: "Генератор паролей с настройками сложности.", en: "Password generator with complexity options." }
+        },
+        {
+          name: "stream-pomodoro",
+          url: "https://github.com/zhr444/stream-pomodoro",
+          site: "https://zhr444.github.io/stream-pomodoro/",
+          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          category: "utils", featured: false,
+          stack: ["JavaScript", "Timer", "GitHub Pages"],
+          description: { ru: "Помодоро-таймер для стримов.", en: "Pomodoro timer for streams." }
+        },
+        {
+          name: "Format_Converter",
+          url: "https://github.com/zhr444/Format_Converter",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          category: "utils", featured: false,
+          stack: ["JavaScript", "Files", "Browser"],
+          description: { ru: "Конвертер форматов файлов.", en: "File format converter." }
+        },
+        {
+          name: "Task-Tracker",
+          url: "https://github.com/zhr444/Task-Tracker",
+          site: "https://zhr444.github.io/Task-Tracker/",
+          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          category: "apps", featured: false,
+          stack: ["JavaScript", "LocalStorage", "GitHub Pages"],
+          description: { ru: "Трекер задач для повседневного использования.", en: "Task tracker for everyday use." }
+        },
+        {
+          name: "retro-hub",
+          url: "https://github.com/zhr444/retro-hub",
+          site: "https://zhr444.github.io/retro-hub/",
+          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          category: "apps", featured: false,
+          stack: ["JavaScript", "Retro UI", "GitHub Pages"],
+          description: { ru: "Хаб в ретро-стиле.", en: "Retro-styled hub." }
+        },
+        {
+          name: "todo-list",
+          url: "https://github.com/zhr444/todo-list",
+          site: "https://zhr444.github.io/todo-list/",
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "utils", featured: false,
+          stack: ["JavaScript", "HTML5", "GitHub Pages"],
+          description: { ru: "Простой список задач.", en: "Simple to-do list." }
+        },
+        {
+          name: "The-development-simulator",
+          url: "https://github.com/zhr444/The-development-simulator",
+          site: "https://zhr444.github.io/The-development-simulator/",
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "games", featured: false,
+          stack: ["HTML5", "JavaScript", "GitHub Pages"],
+          description: { ru: "Симулятор процесса разработки.", en: "A development process simulator." }
+        },
+        {
+          name: "website-project-github.io",
+          url: "https://github.com/zhr444/website-project-github.io",
+          site: "https://zhr444.github.io/website-project-github.io/",
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "experiments", featured: false,
+          stack: ["HTML5", "CSS3", "GitHub Pages"],
+          description: { ru: "Учебный веб-проект, опубликованный на GitHub Pages.", en: "A learning web project published on GitHub Pages." }
+        },
+        {
+          name: "StudyFlow",
+          url: "https://github.com/zhr444/StudyFlow",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "apps", featured: false,
+          stack: ["HTML5", "CSS3", "JavaScript"],
+          description: { ru: "Веб-приложение для управления учебными задачами и дедлайнами.", en: "Web app for managing study tasks and deadlines." }
+        },
+        {
+          name: "CaptchaGenerator",
+          url: "https://github.com/zhr444/CaptchaGenerator",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "utils", featured: false,
+          stack: ["ASP.NET Core", "JavaScript", "Security"],
+          description: { ru: "Генератор капчи и токенов на ASP.NET Core.", en: "Captcha and token generator built on ASP.NET Core." }
+        },
+        {
+          name: "wi-fi_QR",
+          url: "https://github.com/zhr444/wi-fi_QR",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "utils", featured: false,
+          stack: ["HTML5", "QR Code", "JavaScript"],
+          description: { ru: "Браузерный генератор QR-кодов для быстрого подключения к Wi-Fi.", en: "Browser-based QR code generator for quick Wi-Fi connection." }
+        },
+        {
+          name: "Caesar",
+          url: "https://github.com/zhr444/Caesar",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "utils", featured: false,
+          stack: ["HTML5", "XOR / Base64", "Crypto"],
+          description: { ru: "Онлайн-шифровальщик текста (шифр Цезаря и XOR с base64).", en: "Online text cipher tool (Caesar cipher and XOR with base64)." }
+        },
+        {
+          name: "GameWikiApp",
+          url: "https://github.com/zhr444/GameWikiApp",
+          site: null,
+          language: "C#", languageColor: "#178600", stars: 0,
+          category: "apps", featured: false,
+          stack: ["C#", ".NET", "Minecraft Wiki"],
+          description: { ru: "Игровое справочное приложение по Minecraft на C#.", en: "Minecraft game wiki application built with C#." }
+        },
+        {
+          name: "super_bear",
+          url: "https://github.com/zhr444/super_bear",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "games", featured: false,
+          stack: ["HTML5", "Canvas 2D", "Game"],
+          description: { ru: "2D-платформер про медведя, собирающего мёд и убегающего от пчёл (Canvas 2D).", en: "2D platformer about a bear collecting honey and escaping bees (Canvas 2D)." }
+        },
+        {
+          name: "MORTAL-KOMBAT",
+          url: "https://github.com/zhr444/MORTAL-KOMBAT",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "games", featured: false,
+          stack: ["HTML5", "Canvas 2D", "Fighting"],
+          description: { ru: "Браузерный аркадный файтинг в стиле классической Mortal Kombat.", en: "Browser arcade fighting game inspired by classic Mortal Kombat." }
+        },
+        {
+          name: "Russian-Roulette",
+          url: "https://github.com/zhr444/Russian-Roulette",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "games", featured: false,
+          stack: ["JavaScript", "HTML5", "Mini-Game"],
+          description: { ru: "Браузерная игра «Русская рулетка» с 6-зарядным барабаном.", en: "Browser-based Russian Roulette game with a 6-chamber revolver." }
+        },
+        {
+          name: "Casino",
+          url: "https://github.com/zhr444/Casino",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "games", featured: false,
+          stack: ["HTML5", "JavaScript", "Mini-Games"],
+          description: { ru: "Браузерная игра-казино «Путь» с цепочкой мини-игр.", en: "Browser-based casino game with a chain of mini-games." }
+        },
+        {
+          name: "govno",
+          url: "https://github.com/zhr444/govno",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "experiments", featured: false,
+          stack: ["HTML5", "Canvas 2D", "Physics"],
+          description: { ru: "Интерактивная браузерная симуляция вязкой жидкости на HTML5 Canvas.", en: "Interactive browser simulation of viscous fluid on HTML5 Canvas." }
+        },
+        {
+          name: "MyGuiApp",
+          url: "https://github.com/zhr444/MyGuiApp",
+          site: null,
+          language: "C#", languageColor: "#178600", stars: 0,
+          category: "experiments", featured: false,
+          stack: ["C#", "WinForms", ".NET 10.0"],
+          description: { ru: "Десктопное GUI-приложение на C# WinForms (.NET 10.0).", en: "Desktop GUI application built with C# WinForms (.NET 10.0)." }
+        },
+        {
+          name: "13",
+          url: "https://github.com/zhr444/13",
+          site: null,
+          language: "C#", languageColor: "#178600", stars: 0,
+          category: "experiments", featured: false,
+          stack: ["C#", "WinForms", "Python"],
+          description: { ru: "Учебное десктопное приложение на C# WinForms (.NET 8.0).", en: "Learning desktop application built with C# WinForms (.NET 8.0)." }
+        }
+      ],
 
-/* =========================================================
-   ЯЗЫК
-   ========================================================= */
-function setLang(lang) {
-  if (lang === state.lang) return;
-  state.lang = lang;
-  localStorage.setItem("lang", lang);
-  render();
-}
+      contacts: [
+        { name: "GitHub",    url: "https://github.com/zhr444",    icon: "fa-brands fa-github",  color: "indigo-400" },
+        { name: "ВКонтакте", url: "https://vk.ru/zhr_blog",       icon: "fa-brands fa-vk",      color: "sky-400" },
+        { name: "YouTube",   url: "https://youtube.com/@zhr-444", icon: "fa-brands fa-youtube", color: "rose-400" }
+      ],
 
-/* =========================================================
-   МОБИЛЬНОЕ МЕНЮ
-   ========================================================= */
-function initMobileMenu() {
-  const btn  = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const icon = btn.querySelector('i');
+      about: [
+        {
+          icon: "fa-solid fa-code",
+          color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+          title: { ru: "Веб-разработка", en: "Web Development" },
+          text: {
+            ru: "Интерфейсы и одностраничные приложения на HTML5, Tailwind CSS и чистом JavaScript без лишних зависимостей.",
+            en: "Interfaces and single-page applications built with HTML5, Tailwind CSS, and vanilla JavaScript."
+          }
+        },
+        {
+          icon: "fa-solid fa-server",
+          color: "text-sky-400 bg-sky-500/10 border-sky-500/20",
+          title: { ru: "Бэкенд и C#", en: "Backend & C#" },
+          text: {
+            ru: "Серверные сервисы и CRM-системы на C# / ASP.NET Core, PostgreSQL, а также десктопные утилиты WinForms.",
+            en: "Server apps and CRM systems with C# / ASP.NET Core, PostgreSQL, plus desktop utilities in WinForms."
+          }
+        },
+        {
+          icon: "fa-solid fa-gamepad",
+          color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+          title: { ru: "Игры и эксперименты", en: "Games & Experiments" },
+          text: {
+            ru: "2D-платформеры, аркадные файтинги, мини-игры и визуальные симуляции на HTML5 Canvas.",
+            en: "2D platformers, arcade fighting games, mini-games, and visual simulations on HTML5 Canvas."
+          }
+        }
+      ],
 
-  btn.addEventListener('click', () => {
-    menu.classList.toggle('hidden');
-    icon.classList.toggle('fa-bars');
-    icon.classList.toggle('fa-xmark');
-  });
+      techStack: [
+        "JavaScript (ES6+)", "HTML5 & CSS3", "Tailwind CSS", "Canvas 2D",
+        "C#", "ASP.NET Core", "WinForms (.NET)", "PostgreSQL", "Git & GitHub Pages"
+      ]
+    };
 
-  document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => {
-      if (!menu.classList.contains('hidden')) {
-        menu.classList.add('hidden');
-        icon.classList.add('fa-bars');
-        icon.classList.remove('fa-xmark');
+    const LANG_COLORS = {
+      JavaScript: "#f1e05a",
+      HTML: "#e34c26",
+      "C#": "#178600",
+      CSS: "#563d7c",
+      Python: "#3572A5",
+      TypeScript: "#3178c6"
+    };
+
+    const I18N = {
+      ru: {
+        nav_projects: "Проекты",
+        nav_about: "О себе",
+        nav_contact: "Контакты",
+        hero_status: "Открыт к проектам",
+        hero_greeting: "Привет, я",
+        hero_subtitle: "Создаю веб-приложения, интерактивные инструменты, браузерные игры и десктопные утилиты на JavaScript, HTML/CSS и C#.",
+        hero_cta_projects: "Смотреть проекты",
+        stat_projects: "Проектов",
+        stat_demos: "Живых демо",
+        stat_stars: "Звёзд",
+        stat_langs: "Языков",
+        projects_title: "Проекты",
+        projects_subtitle: "Все публичные разработки и эксперименты из моего GitHub.",
+        filter_all_langs: "Все",
+        cat_all: "Все категории",
+        cat_apps: "Веб-приложения и CRM",
+        cat_utils: "Утилиты",
+        cat_games: "Игры",
+        cat_experiments: "Эксперименты",
+        search_placeholder: "Поиск по названию или стеку...",
+        sort_featured: "Сначала избранные",
+        sort_demo: "Сначала с демо",
+        sort_stars: "По звёздам",
+        sort_name: "По алфавиту (A–Z)",
+        btn_code: "Код",
+        btn_demo: "Демо",
+        btn_details: "Подробнее",
+        badge_featured: "Избранное",
+        show_all: "Показать все",
+        show_less: "Свернуть до 9",
+        about_title: "О себе",
+        about_subtitle: "Направления, технологии и подход к разработке.",
+        stack_title: "Используемый стек",
+        contact_title: "Контакты",
+        contact_subtitle: "Связаться со мной и посмотреть другие площадки можно здесь.",
+        footer_rights: "Все проекты открыты на GitHub.",
+        shown_label: "Показано проектов:",
+        empty_label: "Проекты по заданному фильтру не найдены.",
+        sync_live: "Синхронизировано с GitHub",
+        sync_local: "Локальный каталог",
+        copied_toast: "Ссылка скопирована:",
+        updated_label: "Обновлён:"
+      },
+      en: {
+        nav_projects: "Projects",
+        nav_about: "About",
+        nav_contact: "Contact",
+        hero_status: "Open to projects",
+        hero_greeting: "Hi, I'm",
+        hero_subtitle: "Building web apps, interactive tools, browser games, and desktop utilities with JavaScript, HTML/CSS, and C#.",
+        hero_cta_projects: "View Projects",
+        stat_projects: "Projects",
+        stat_demos: "Live Demos",
+        stat_stars: "Stars",
+        stat_langs: "Languages",
+        projects_title: "Projects",
+        projects_subtitle: "All public repositories and experiments from my GitHub.",
+        filter_all_langs: "All",
+        cat_all: "All categories",
+        cat_apps: "Web Apps & CRM",
+        cat_utils: "Utilities",
+        cat_games: "Games",
+        cat_experiments: "Experiments",
+        search_placeholder: "Search by name or stack...",
+        sort_featured: "Featured first",
+        sort_demo: "Live demo first",
+        sort_stars: "Most stars",
+        sort_name: "Alphabetical (A–Z)",
+        btn_code: "Code",
+        btn_demo: "Demo",
+        btn_details: "Details",
+        badge_featured: "Featured",
+        show_all: "Show all",
+        show_less: "Show top 9",
+        about_title: "About",
+        about_subtitle: "Focus areas, tech stack, and engineering approach.",
+        stack_title: "Tech Stack",
+        contact_title: "Contact",
+        contact_subtitle: "Reach out or check out my other channels here.",
+        footer_rights: "All projects are open source on GitHub.",
+        shown_label: "Projects shown:",
+        empty_label: "No projects match your filter.",
+        sync_live: "Synced with GitHub",
+        sync_local: "Local catalog",
+        copied_toast: "Link copied:",
+        updated_label: "Updated:"
+      }
+    };
+
+    let currentLang = "ru";
+    let currentTheme = "dark";
+    let currentLangFilter = "all";
+    let currentCatFilter = "all";
+    let currentSort = "featured";
+    let searchQuery = "";
+    let showAllProjects = false;
+    let allProjects = DATA.projects.map((p) => ({ ...p }));
+    let isLiveSynced = false;
+
+    try {
+      const savedLang = localStorage.getItem("zhr444_lang");
+      if (savedLang === "ru" || savedLang === "en") currentLang = savedLang;
+      const savedTheme = localStorage.getItem("zhr444_theme");
+      if (savedTheme === "light" || savedTheme === "dark") currentTheme = savedTheme;
+    } catch (_) {}
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`${I18N[currentLang].copied_toast} ${text}`);
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${I18N[currentLang].copied_toast} ${text}`);
+      } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function applyTheme() {
+      const isLight = currentTheme === "light";
+      document.body.classList.toggle("light-theme", isLight);
+      const btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.innerHTML = isLight
+          ? '<i class="fa-solid fa-moon text-indigo-600"></i>'
+          : '<i class="fa-solid fa-sun text-amber-400"></i>';
+      }
+    }
+
+    function updateClock() {
+      const el = document.querySelector("#liveClock span");
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString(currentLang === "ru" ? "ru-RU" : "en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function applyI18n() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.setAttribute("placeholder", dict[key]);
+      });
+      const toggle = document.getElementById("langToggle");
+      if (toggle) toggle.textContent = currentLang === "ru" ? "EN" : "RU";
+      const syncEl = document.getElementById("syncStatus");
+      if (syncEl) syncEl.textContent = isLiveSynced ? dict.sync_live : dict.sync_local;
+    }
+
+    function renderStats() {
+      const container = document.getElementById("heroStats");
+      if (!container) return;
+      const dict = I18N[currentLang];
+      const totalProjects = allProjects.length;
+      const totalDemos = allProjects.filter((p) => Boolean(p.site)).length;
+      const totalStars = allProjects.reduce((acc, p) => acc + (p.stars || 0), 0);
+      const totalLangs = new Set(allProjects.map((p) => p.language).filter(Boolean)).size;
+
+      const items = [
+        { label: dict.stat_projects, value: totalProjects, icon: "fa-solid fa-folder-open text-indigo-400" },
+        { label: dict.stat_demos, value: totalDemos, icon: "fa-solid fa-globe text-sky-400" },
+        { label: dict.stat_stars, value: totalStars, icon: "fa-solid fa-star text-amber-400" },
+        { label: dict.stat_langs, value: totalLangs, icon: "fa-solid fa-code text-purple-400" }
+      ];
+
+      container.innerHTML = items.map((item) => `
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <div class="flex items-center justify-center gap-2 text-2xl font-extrabold text-white">
+            <i class="${item.icon} text-base"></i>
+            <span>${item.value}</span>
+          </div>
+          <div class="text-xs text-slate-400 mt-1 font-medium">${item.label}</div>
+        </div>
+      `).join("");
+    }
+
+    function getFilteredAndSortedProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = allProjects.filter((p) => {
+        const matchLang = currentLangFilter === "all" || p.language === currentLangFilter;
+        const matchCat = currentCatFilter === "all" || p.category === currentCatFilter;
+        const stackText = (p.stack || []).join(" ").toLowerCase();
+        const matchSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          (p.description[currentLang] || "").toLowerCase().includes(q) ||
+          stackText.includes(q);
+        return matchLang && matchCat && matchSearch;
+      });
+
+      list.sort((a, b) => {
+        if (currentSort === "featured") {
+          return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars - a.stars);
+        }
+        if (currentSort === "demo") {
+          return (b.site ? 1 : 0) - (a.site ? 1 : 0) || (b.stars - a.stars);
+        }
+        if (currentSort === "stars") {
+          return (b.stars - a.stars) || a.name.localeCompare(b.name);
+        }
+        return a.name.localeCompare(b.name);
+      });
+
+      return list;
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      const countEl = document.getElementById("projectCount");
+      const showMoreWrap = document.getElementById("showMoreWrap");
+      const toggleBtn = document.getElementById("toggleShowAllBtn");
+      if (!grid) return;
+
+      const dict = I18N[currentLang];
+      const filtered = getFilteredAndSortedProjects();
+      const isDefaultUnfiltered = currentLangFilter === "all" && currentCatFilter === "all" && !searchQuery.trim();
+      const visibleList = (isDefaultUnfiltered && !showAllProjects && filtered.length > 9)
+        ? filtered.slice(0, 9)
+        : filtered;
+
+      if (countEl) {
+        countEl.textContent = `${dict.shown_label} ${visibleList.length} / ${filtered.length}`;
+      }
+
+      if (showMoreWrap && toggleBtn) {
+        if (isDefaultUnfiltered && filtered.length > 9) {
+          showMoreWrap.classList.remove("hidden");
+          toggleBtn.innerHTML = showAllProjects
+            ? `<i class="fa-solid fa-chevron-up text-xs"></i><span>${dict.show_less}</span>`
+            : `<i class="fa-solid fa-chevron-down text-xs"></i><span>${dict.show_all} (${filtered.length})</span>`;
+        } else {
+          showMoreWrap.classList.add("hidden");
+        }
+      }
+
+      if (visibleList.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">${dict.empty_label}</div>`;
+        return;
+      }
+
+      grid.innerHTML = visibleList.map((p) => {
+        const featuredBadge = p.featured
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+               <i class="fa-solid fa-bolt text-[9px]"></i>${dict.badge_featured}
+             </span>`
+          : "";
+
+        const demoBtn = p.site
+          ? `<a href="${p.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 transition-colors">
+               <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+               <span>${dict.btn_demo}</span>
+             </a>`
+          : "";
+
+        const stackTags = (p.stack || []).slice(0, 3).map((tag) =>
+          `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-900/90 border border-slate-800 text-slate-400">${tag}</span>`
+        ).join("");
+
+        return `
+          <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 reveal visible">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <h3 class="font-bold text-base text-white tracking-tight break-words">${p.name}</h3>
+                  ${featuredBadge}
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs text-slate-400 shrink-0">
+                  <i class="fa-regular fa-star text-amber-400"></i>
+                  ${p.stars}
+                </span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">${p.description[currentLang]}</p>
+              <div class="flex flex-wrap gap-1.5">${stackTags}</div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${p.languageColor};"></span>
+                ${p.language}
+              </span>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-project-name="${p.name}" class="open-modal-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors cursor-pointer">
+                  ${dict.btn_details}
+                </button>
+                ${demoBtn}
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition-colors">
+                  <i class="fa-brands fa-github"></i>
+                  <span>${dict.btn_code}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".open-modal-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const name = btn.getAttribute("data-project-name");
+          const proj = allProjects.find((item) => item.name === name);
+          if (proj) openProjectModal(proj);
+        });
+      });
+    }
+
+    function openProjectModal(project) {
+      const modal = document.getElementById("projectModal");
+      const content = document.getElementById("modalContent");
+      if (!modal || !content) return;
+      const dict = I18N[currentLang];
+
+      const stackPills = (project.stack || []).map((t) =>
+        `<span class="px-2.5 py-1 rounded-lg text-xs bg-slate-900 border border-slate-800 text-slate-300">${t}</span>`
+      ).join("");
+
+      const updatedHtml = project.updatedAt
+        ? `<span class="text-xs text-slate-400">${dict.updated_label} ${new Date(project.updatedAt).toLocaleDateString(currentLang === "ru" ? "ru-RU" : "en-US")}</span>`
+        : "";
+
+      const demoHtml = project.site
+        ? `<a href="${project.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+             <i class="fa-solid fa-arrow-up-right-from-square"></i>
+             <span>${dict.btn_demo}</span>
+           </a>`
+        : "";
+
+      content.innerHTML = `
+        <div class="pr-8">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-3 h-3 rounded-full" style="background-color: ${project.languageColor};"></span>
+            <span class="text-xs font-semibold text-slate-300">${project.language}</span>
+            <span class="text-xs text-slate-500">•</span>
+            <span class="inline-flex items-center gap-1 text-xs text-slate-400">
+              <i class="fa-regular fa-star text-amber-400"></i> ${project.stars}
+            </span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-white mb-3">${project.name}</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">${project.description[currentLang]}</p>
+          <div class="flex flex-wrap gap-2 mb-4">${stackPills}</div>
+          ${updatedHtml ? `<div class="mb-5">${updatedHtml}</div>` : ""}
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80">
+            ${demoHtml}
+            <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-colors">
+              <i class="fa-brands fa-github"></i>
+              <span>${dict.btn_code}</span>
+            </a>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("projectModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderAbout() {
+      const grid = document.getElementById("aboutGrid");
+      const stackList = document.getElementById("techStackList");
+      if (grid) {
+        grid.innerHTML = DATA.about.map((item) => `
+          <div class="glass-card rounded-2xl p-6 reveal visible">
+            <div class="w-11 h-11 rounded-xl border flex items-center justify-center mb-4 ${item.color}">
+              <i class="${item.icon} text-lg"></i>
+            </div>
+            <h3 class="font-bold text-white text-base mb-2">${item.title[currentLang]}</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">${item.text[currentLang]}</p>
+          </div>
+        `).join("");
+      }
+      if (stackList) {
+        stackList.innerHTML = DATA.techStack.map((tech) => `
+          <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300">
+            ${tech}
+          </span>
+        `).join("");
+      }
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById("contactGrid");
+      const footerLinks = document.getElementById("footerLinks");
+      if (grid) {
+        grid.innerHTML = DATA.contacts.map((c) => `
+          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 flex-1 group">
+              <div class="w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700/70 flex items-center justify-center text-${c.color} shrink-0">
+                <i class="${c.icon} text-lg"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-semibold text-white text-sm group-hover:text-indigo-400 transition-colors">${c.name}</div>
+                <div class="text-xs text-slate-500 truncate">${c.url.replace("https://", "")}</div>
+              </div>
+            </a>
+            <button type="button" data-copy-url="${c.url}" class="copy-contact-btn w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Copy link">
+              <i class="fa-regular fa-copy text-xs"></i>
+            </button>
+          </div>
+        `).join("");
+
+        grid.querySelectorAll(".copy-contact-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const url = btn.getAttribute("data-copy-url");
+            if (url) copyText(url);
+          });
+        });
+      }
+      if (footerLinks) {
+        footerLinks.innerHTML = DATA.contacts.map((c) => `
+          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition-colors">${c.name}</a>
+        `).join("");
+      }
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll(".lang-filter-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lang") === currentLangFilter;
+        btn.className = active
+          ? "lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors cursor-pointer"
+          : "lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer";
+      });
+      document.querySelectorAll(".cat-filter-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-cat") === currentCatFilter;
+        btn.className = active
+          ? "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition-colors cursor-pointer"
+          : "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer";
+      });
+    }
+
+    async function syncWithGitHub() {
+      try {
+        const res = await fetch(`https://api.github.com/users/${DATA.github}/repos?per_page=100&sort=updated`);
+        if (!res.ok) return;
+        const repos = await res.json();
+        if (!Array.isArray(repos)) return;
+
+        const map = new Map(allProjects.map((p) => [p.name.toLowerCase(), p]));
+        repos.forEach((repo) => {
+          if (!repo || !repo.name || repo.name === "zhr-komapnia-project") return;
+          const key = repo.name.toLowerCase();
+          const existing = map.get(key);
+          if (existing) {
+            existing.stars = repo.stargazers_count ?? existing.stars;
+            existing.updatedAt = repo.updated_at || null;
+            if (!existing.site && repo.homepage) {
+              existing.site = repo.homepage;
+            }
+          } else {
+            const lang = repo.language || "HTML";
+            allProjects.push({
+              name: repo.name,
+              url: repo.html_url,
+              site: repo.homepage || null,
+              language: lang,
+              languageColor: LANG_COLORS[lang] || "#94a3b8",
+              stars: repo.stargazers_count || 0,
+              category: "experiments",
+              featured: false,
+              stack: [lang, "GitHub"],
+              updatedAt: repo.updated_at || null,
+              description: {
+                ru: repo.description || "Репозиторий на GitHub.",
+                en: repo.description || "Repository on GitHub."
+              }
+            });
+          }
+        });
+
+        isLiveSynced = true;
+        applyI18n();
+        renderStats();
+        renderProjects();
+      } catch (_) {
+        // Fallback silently to local catalog
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("footerYear");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      applyTheme();
+      applyI18n();
+      renderStats();
+      renderProjects();
+      renderAbout();
+      renderContacts();
+      updateClock();
+      setInterval(updateClock, 1000);
+      syncWithGitHub();
+
+      const themeToggle = document.getElementById("themeToggle");
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          currentTheme = currentTheme === "dark" ? "light" : "dark";
+          try { localStorage.setItem("zhr444_theme", currentTheme); } catch (_) {}
+          applyTheme();
+        });
+      }
+
+      const langToggle = document.getElementById("langToggle");
+      if (langToggle) {
+        langToggle.addEventListener("click", () => {
+          currentLang = currentLang === "ru" ? "en" : "ru";
+          try { localStorage.setItem("zhr444_lang", currentLang); } catch (_) {}
+          applyI18n();
+          renderStats();
+          renderProjects();
+          renderAbout();
+          updateClock();
+        });
+      }
+
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+      }
+
+      document.querySelectorAll(".lang-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentLangFilter = btn.getAttribute("data-lang") || "all";
+          updateFilterButtons();
+          renderProjects();
+        });
+      });
+
+      document.querySelectorAll(".cat-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentCatFilter = btn.getAttribute("data-cat") || "all";
+          updateFilterButtons();
+          renderProjects();
+        });
+      });
+
+      const sortSelect = document.getElementById("projectSort");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          currentSort = e.target.value || "featured";
+          renderProjects();
+        });
+      }
+
+      const searchInput = document.getElementById("projectSearch");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value || "";
+          renderProjects();
+        });
+      }
+
+      const toggleShowAllBtn = document.getElementById("toggleShowAllBtn");
+      if (toggleShowAllBtn) {
+        toggleShowAllBtn.addEventListener("click", () => {
+          showAllProjects = !showAllProjects;
+          renderProjects();
+        });
+      }
+
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modal = document.getElementById("projectModal");
+      if (closeModalBtn) closeModalBtn.addEventListener("click", closeProjectModal);
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeProjectModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeProjectModal();
+      });
+
+      const backToTop = document.getElementById("backToTop");
+      if (backToTop) {
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 400) {
+            backToTop.classList.remove("hidden");
+            backToTop.classList.add("flex");
+          } else {
+            backToTop.classList.add("hidden");
+            backToTop.classList.remove("flex");
+          }
+        });
+        backToTop.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       }
     });
-  });
-}
-
-/* =========================================================
-   REVEAL ON SCROLL
-   ========================================================= */
-let revealObserver = null;
-function initReveal() {
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          revealObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-  }
-  $$(".reveal").forEach(el => revealObserver.observe(el));
-}
-
-/* =========================================================
-   INIT
-   ========================================================= */
-function init() {
-  render();
-  initMobileMenu();
-
-  $$(".lang-btn").forEach(btn => {
-    btn.addEventListener("click", () => setLang(btn.dataset.lang));
-  });
-
-  setInterval(tickClock, 1000);
-}
-
-init();
-</script>
+  </script>
 </body>
 </html>
