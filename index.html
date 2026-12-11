@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>zhr444 — Портфолио и проекты</title>
-  <meta name="description" content="Портфолио zhr444: веб-приложения, CRM-системы, утилиты и браузерные игры на JavaScript, HTML/CSS и C#." />
+  <meta name="description" content="Портфолио zhr444 в стиле macOS 27 Liquid Glass: веб-приложения, CRM-системы, утилиты и браузерные игры на JavaScript, HTML/CSS и C#." />
   <meta name="theme-color" content="#070b14" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="zhr444 — Портфолио и проекты" />
@@ -16,7 +16,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'system-ui', 'sans-serif'],
           },
           colors: {
             primary: '#6366f1',
@@ -32,34 +32,39 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     :root {
-      --bg-main: #070b14;
-      --text-main: #e2e8f0;
-      --card-bg: rgba(15, 23, 42, 0.65);
-      --card-border: rgba(148, 163, 184, 0.14);
-      --header-bg: rgba(2, 6, 23, 0.78);
-      --muted-bg: rgba(15, 23, 42, 0.9);
-      --muted-border: rgba(51, 65, 85, 0.8);
+      --bg-main: #060913;
+      --text-main: #f1f5f9;
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-hover: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-specular: rgba(255, 255, 255, 0.24);
+      --glass-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55);
+      --menu-bg: rgba(15, 23, 42, 0.72);
+      --dropdown-bg: rgba(17, 24, 39, 0.78);
     }
 
     body.light-theme {
-      --bg-main: #f8fafc;
+      --bg-main: #eef2f9;
       --text-main: #0f172a;
-      --card-bg: rgba(255, 255, 255, 0.86);
-      --card-border: rgba(148, 163, 184, 0.35);
-      --header-bg: rgba(255, 255, 255, 0.85);
-      --muted-bg: rgba(241, 245, 249, 0.95);
-      --muted-border: rgba(203, 213, 225, 0.9);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-hover: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-specular: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+      --menu-bg: rgba(255, 255, 255, 0.68);
+      --dropdown-bg: rgba(255, 255, 255, 0.85);
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     body.light-theme .text-white { color: #0f172a !important; }
+    body.light-theme .text-slate-100 { color: #0f172a !important; }
     body.light-theme .text-slate-200 { color: #1e293b !important; }
     body.light-theme .text-slate-300 { color: #334155 !important; }
     body.light-theme .text-slate-400 { color: #475569 !important; }
@@ -68,11 +73,7 @@
     body.light-theme .bg-slate-900\/80,
     body.light-theme .bg-slate-900\/90,
     body.light-theme .bg-slate-800\/90 {
-      background-color: #f1f5f9 !important;
-    }
-    body.light-theme .bg-slate-950\/75,
-    body.light-theme .bg-slate-950\/95 {
-      background-color: var(--header-bg) !important;
+      background-color: rgba(255, 255, 255, 0.72) !important;
     }
     body.light-theme .border-slate-800,
     body.light-theme .border-slate-800\/60,
@@ -80,58 +81,77 @@
     body.light-theme .border-slate-800\/80,
     body.light-theme .border-slate-700\/70,
     body.light-theme .border-slate-700\/80 {
-      border-color: rgba(203, 213, 225, 0.85) !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
     }
-    body.light-theme .blob { opacity: 0.12; }
+    body.light-theme .blob { opacity: 0.28; }
 
     @keyframes blobFloat {
       0%, 100% { transform: translate(0px, 0px) scale(1); }
-      33% { transform: translate(30px, -40px) scale(1.08); }
-      66% { transform: translate(-25px, 25px) scale(0.95); }
+      33% { transform: translate(35px, -45px) scale(1.08); }
+      66% { transform: translate(-25px, 28px) scale(0.95); }
     }
 
     .blob {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(90px);
-      opacity: 0.22;
+      filter: blur(95px);
+      opacity: 0.28;
       pointer-events: none;
       z-index: 0;
-      animation: blobFloat 18s ease-in-out infinite;
+      animation: blobFloat 20s ease-in-out infinite;
     }
 
     .blob-1 {
-      width: 420px; height: 420px;
+      width: 480px; height: 480px;
       background: radial-gradient(circle, #6366f1, transparent 70%);
-      top: -120px; left: -100px;
+      top: -140px; left: -120px;
     }
 
     .blob-2 {
-      width: 460px; height: 460px;
-      background: radial-gradient(circle, #3b82f6, transparent 70%);
-      top: 35%; right: -140px;
-      animation-delay: -6s;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #0ea5e9, transparent 70%);
+      top: 30%; right: -160px;
+      animation-delay: -7s;
     }
 
     .blob-3 {
-      width: 380px; height: 380px;
+      width: 440px; height: 440px;
       background: radial-gradient(circle, #a855f7, transparent 70%);
-      bottom: -120px; left: 25%;
-      animation-delay: -12s;
+      bottom: -140px; left: 22%;
+      animation-delay: -13s;
+    }
+
+    /* macOS 27 Liquid Glass Surface */
+    .liquid-bar {
+      background: var(--menu-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-specular);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
     }
 
     .glass-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(99, 102, 241, 0.45);
-      box-shadow: 0 18px 40px -15px rgba(99, 102, 241, 0.25);
+      background: var(--glass-bg-hover);
+      border-color: rgba(129, 140, 248, 0.5);
+      box-shadow: 0 24px 55px -15px rgba(99, 102, 241, 0.28), inset 0 1px 0 var(--glass-specular);
+    }
+
+    .liquid-dropdown {
+      background: var(--dropdown-bg);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--glass-specular);
     }
 
     .gradient-text {
@@ -143,8 +163,8 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .reveal.visible {
@@ -158,15 +178,24 @@
   <div class="blob blob-2" aria-hidden="true"></div>
   <div class="blob blob-3" aria-hidden="true"></div>
 
-  <!-- Навигация -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-slate-950/75 backdrop-blur-xl">
+  <!-- macOS 27 Liquid Glass Menu Bar -->
+  <header class="sticky top-0 z-40 liquid-bar">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#home" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-white shrink-0">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center text-sm text-white shadow-lg shadow-indigo-500/25">
-          Z
-        </span>
-        <span>zhr444</span>
-      </a>
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- macOS traffic lights -->
+        <div class="hidden sm:flex items-center gap-1.5 mr-1" aria-hidden="true">
+          <span class="w-3 h-3 rounded-full bg-rose-500/90 shadow-inner"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400/90 shadow-inner"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400/90 shadow-inner"></span>
+        </div>
+
+        <a href="#home" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-white">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 flex items-center justify-center text-sm text-white shadow-lg shadow-indigo-500/30">
+            Z
+          </span>
+          <span>zhr444</span>
+        </a>
+      </div>
 
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
         <a href="#projects" data-i18n="nav_projects" class="hover:text-white transition-colors">Проекты</a>
@@ -175,7 +204,7 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <div id="liveClock" class="hidden sm:flex items-center gap-1.5 text-xs font-mono text-slate-400 bg-slate-900/80 border border-slate-800 px-2.5 py-1.5 rounded-lg">
+        <div id="liveClock" class="hidden sm:flex items-center gap-1.5 text-xs font-mono text-slate-300 bg-white/5 border border-white/15 px-3 py-1.5 rounded-full backdrop-blur-md">
           <i class="fa-regular fa-clock text-indigo-400"></i>
           <span>00:00:00</span>
         </div>
@@ -183,25 +212,38 @@
         <button
           id="themeToggle"
           type="button"
-          class="w-9 h-8 rounded-lg flex items-center justify-center text-xs bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-colors cursor-pointer"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-xs bg-white/10 hover:bg-white/20 text-slate-200 border border-white/20 backdrop-blur-md transition-all cursor-pointer"
           aria-label="Toggle theme"
         >
           <i class="fa-solid fa-sun text-amber-400"></i>
         </button>
 
-        <button
-          id="langToggle"
-          type="button"
-          class="px-3 h-8 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-colors cursor-pointer"
-          aria-label="Switch language"
-        >
-          EN
-        </button>
+        <!-- macOS 27 Liquid Glass Language Switcher -->
+        <div class="relative" id="langSwitcherWrap">
+          <button
+            id="langToggle"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 h-9 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md shadow-sm transition-all cursor-pointer"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Switch language"
+          >
+            <span id="langFlag" class="text-sm leading-none">🇷🇺</span>
+            <span id="langCode">RU</span>
+            <i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>
+          </button>
+
+          <div
+            id="langDropdown"
+            class="hidden absolute right-0 mt-2.5 w-60 rounded-2xl p-1.5 liquid-dropdown z-50"
+            role="listbox"
+          ></div>
+        </div>
 
         <button
           id="mobileMenuBtn"
           type="button"
-          class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors"
+          class="md:hidden p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
           aria-label="Menu"
         >
           <i class="fa-solid fa-bars"></i>
@@ -209,7 +251,7 @@
       </div>
     </nav>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800/70 bg-slate-950/95 px-4 py-3 space-y-2 text-sm font-medium text-slate-300">
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 px-4 py-3 space-y-2 text-sm font-medium text-slate-300">
       <a href="#projects" data-i18n="nav_projects" class="block py-1.5 hover:text-white">Проекты</a>
       <a href="#about" data-i18n="nav_about" class="block py-1.5 hover:text-white">О себе</a>
       <a href="#contact" data-i18n="nav_contact" class="block py-1.5 hover:text-white">Контакты</a>
@@ -219,7 +261,7 @@
   <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
     <!-- Hero -->
     <section id="home" class="pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium mb-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 text-xs font-semibold mb-6 backdrop-blur-md">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span data-i18n="hero_status">Открыт к проектам</span>
       </div>
@@ -236,7 +278,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
         <a
           href="#projects"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-blue-500 hover:from-indigo-500 hover:to-blue-400 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all"
         >
           <i class="fa-solid fa-layer-group"></i>
           <span data-i18n="hero_cta_projects">Смотреть проекты</span>
@@ -245,7 +287,7 @@
           href="https://github.com/zhr444"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 font-semibold text-sm transition-all"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-card text-slate-200 font-semibold text-sm"
         >
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
@@ -257,12 +299,12 @@
     </section>
 
     <!-- Проекты -->
-    <section id="projects" class="py-14 border-t border-slate-800/60">
+    <section id="projects" class="py-14 border-t border-white/10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <div class="flex flex-wrap items-center gap-3">
             <h2 data-i18n="projects_title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Проекты</h2>
-            <span id="syncStatus" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-slate-400"></span>
+            <span id="syncStatus" class="text-[11px] font-medium px-3 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-300 backdrop-blur-md"></span>
           </div>
           <p data-i18n="projects_subtitle" class="text-slate-400 text-sm sm:text-base mt-1.5">
             Все публичные разработки и эксперименты из моего GitHub.
@@ -271,16 +313,16 @@
 
         <!-- Фильтр по языку -->
         <div class="flex flex-wrap items-center gap-2" id="filterBar">
-          <button type="button" data-lang="all" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors cursor-pointer" data-i18n="filter_all_langs">
+          <button type="button" data-lang="all" class="lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition-colors cursor-pointer" data-i18n="filter_all_langs">
             Все
           </button>
-          <button type="button" data-lang="JavaScript" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer">
+          <button type="button" data-lang="JavaScript" class="lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15 hover:bg-white/15 transition-colors cursor-pointer">
             JavaScript
           </button>
-          <button type="button" data-lang="HTML" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer">
+          <button type="button" data-lang="HTML" class="lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15 hover:bg-white/15 transition-colors cursor-pointer">
             HTML
           </button>
-          <button type="button" data-lang="C#" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer">
+          <button type="button" data-lang="C#" class="lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15 hover:bg-white/15 transition-colors cursor-pointer">
             C#
           </button>
         </div>
@@ -288,19 +330,19 @@
 
       <!-- Категории -->
       <div class="flex flex-wrap items-center gap-2 mb-5" id="catFilterBar">
-        <button type="button" data-cat="all" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition-colors cursor-pointer" data-i18n="cat_all">
+        <button type="button" data-cat="all" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 transition-colors cursor-pointer" data-i18n="cat_all">
           Все категории
         </button>
-        <button type="button" data-cat="apps" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_apps">
+        <button type="button" data-cat="apps" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_apps">
           Веб-приложения и CRM
         </button>
-        <button type="button" data-cat="utils" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_utils">
+        <button type="button" data-cat="utils" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_utils">
           Утилиты
         </button>
-        <button type="button" data-cat="games" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_games">
+        <button type="button" data-cat="games" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_games">
           Игры
         </button>
-        <button type="button" data-cat="experiments" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_experiments">
+        <button type="button" data-cat="experiments" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_experiments">
           Эксперименты
         </button>
       </div>
@@ -309,25 +351,25 @@
       <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
           <div class="relative w-full sm:max-w-xs">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
             <input
               id="projectSearch"
               type="text"
               placeholder="Поиск по названию или стеку..."
               data-i18n-placeholder="search_placeholder"
-              class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+              class="w-full pl-9 pr-4 py-2 rounded-full bg-white/5 border border-white/15 text-sm text-slate-200 placeholder-slate-400 backdrop-blur-md focus:outline-none focus:border-indigo-400 transition-colors"
             />
           </div>
 
           <select
             id="projectSort"
             aria-label="Sort projects"
-            class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-300 focus:outline-none focus:border-indigo-500 cursor-pointer"
+            class="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-medium text-slate-200 backdrop-blur-md focus:outline-none focus:border-indigo-400 cursor-pointer"
           >
-            <option value="featured" data-i18n="sort_featured">Сначала избранные</option>
-            <option value="demo" data-i18n="sort_demo">Сначала с демо</option>
-            <option value="stars" data-i18n="sort_stars">По звёздам</option>
-            <option value="name" data-i18n="sort_name">По алфавиту (A–Z)</option>
+            <option value="featured" class="bg-slate-900 text-white" data-i18n="sort_featured">Сначала избранные</option>
+            <option value="demo" class="bg-slate-900 text-white" data-i18n="sort_demo">Сначала с демо</option>
+            <option value="stars" class="bg-slate-900 text-white" data-i18n="sort_stars">По звёздам</option>
+            <option value="name" class="bg-slate-900 text-white" data-i18n="sort_name">По алфавиту (A–Z)</option>
           </select>
         </div>
 
@@ -340,13 +382,13 @@
         <button
           id="toggleShowAllBtn"
           type="button"
-          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 text-sm font-semibold transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full glass-card text-slate-200 text-sm font-semibold cursor-pointer"
         ></button>
       </div>
     </section>
 
     <!-- О себе и стек -->
-    <section id="about" class="py-14 border-t border-slate-800/60">
+    <section id="about" class="py-14 border-t border-white/10">
       <div class="mb-8">
         <h2 data-i18n="about_title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">О себе</h2>
         <p data-i18n="about_subtitle" class="text-slate-400 text-sm sm:text-base mt-1.5">
@@ -356,14 +398,14 @@
 
       <div id="aboutGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8"></div>
 
-      <div class="glass-card rounded-2xl p-6">
-        <h3 data-i18n="stack_title" class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Используемый стек</h3>
+      <div class="glass-card rounded-3xl p-6">
+        <h3 data-i18n="stack_title" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Используемый стек</h3>
         <div id="techStackList" class="flex flex-wrap gap-2.5"></div>
       </div>
     </section>
 
     <!-- Контакты -->
-    <section id="contact" class="py-14 border-t border-slate-800/60">
+    <section id="contact" class="py-14 border-t border-white/10">
       <div class="mb-8">
         <h2 data-i18n="contact_title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Контакты</h2>
         <p data-i18n="contact_subtitle" class="text-slate-400 text-sm sm:text-base mt-1.5">
@@ -375,20 +417,20 @@
     </section>
   </main>
 
-  <footer class="relative z-10 border-t border-slate-800/70 mt-10 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+  <footer class="relative z-10 border-t border-white/10 mt-10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <p>© <span id="footerYear"></span> zhr444. <span data-i18n="footer_rights">Все проекты открыты на GitHub.</span></p>
       <div id="footerLinks" class="flex items-center gap-5"></div>
     </div>
   </footer>
 
   <!-- Модальное окно проекта -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="glass-card w-full max-w-lg rounded-2xl p-6 relative shadow-2xl border border-slate-700/80">
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="liquid-dropdown w-full max-w-lg rounded-3xl p-6 relative">
       <button
         id="closeModalBtn"
         type="button"
-        class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         aria-label="Close modal"
       >
         <i class="fa-solid fa-xmark"></i>
@@ -402,16 +444,29 @@
   <button
     id="backToTop"
     type="button"
-    class="fixed bottom-6 right-6 z-40 hidden w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 items-center justify-center transition-all cursor-pointer"
+    class="fixed bottom-6 right-6 z-40 hidden w-11 h-11 rounded-full bg-indigo-600/90 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 backdrop-blur-md border border-white/20 items-center justify-center transition-all cursor-pointer"
     aria-label="Back to top"
   >
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
   <!-- Toast уведомление -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-indigo-500/40 text-slate-100 text-xs font-medium shadow-xl"></div>
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full liquid-dropdown text-slate-100 text-xs font-medium"></div>
 
   <script>
+    const LANGUAGES = [
+      { key: "ru",    code: "RU",    flag: "🇷🇺", name: "Русский",    locale: "ru-RU" },
+      { key: "en",    code: "EN",    flag: "🇬🇧", name: "English",    locale: "en-US" },
+      { key: "es",    code: "ES",    flag: "🇪🇸", name: "Español",    locale: "es-ES" },
+      { key: "fr",    code: "FR",    flag: "🇫🇷", name: "Français",   locale: "fr-FR" },
+      { key: "zh-CN", code: "ZH-CN", flag: "🇨🇳", name: "简体中文",   locale: "zh-CN" },
+      { key: "zh-TW", code: "ZH-TW", flag: "🇹🇼", name: "繁體中文",   locale: "zh-TW" },
+      { key: "kk",    code: "KK",    flag: "🇰🇿", name: "Қазақша",    locale: "kk-KZ" },
+      { key: "by",    code: "BY",    flag: "🇧🇾", name: "Беларуская", locale: "be-BY" },
+      { key: "uk",    code: "UK",    flag: "🇺🇦", name: "Українська", locale: "uk-UA" },
+      { key: "uz",    code: "UZ",    flag: "🇺🇿", name: "O'zbekcha",  locale: "uz-UZ" }
+    ];
+
     const DATA = {
       name: "zhr444",
       github: "zhr444",
@@ -653,29 +708,62 @@
       about: [
         {
           icon: "fa-solid fa-code",
-          color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
-          title: { ru: "Веб-разработка", en: "Web Development" },
+          color: "text-indigo-400 bg-indigo-500/15 border-indigo-400/25",
+          title: {
+            ru: "Веб-разработка", en: "Web Development", es: "Desarrollo Web", fr: "Développement Web",
+            "zh-CN": "Web 开发", "zh-TW": "網頁開發", kk: "Веб-әзірлеу", by: "Вэб-распрацоўка", uk: "Веб-розробка", uz: "Veb-ishlab chiqish"
+          },
           text: {
             ru: "Интерфейсы и одностраничные приложения на HTML5, Tailwind CSS и чистом JavaScript без лишних зависимостей.",
-            en: "Interfaces and single-page applications built with HTML5, Tailwind CSS, and vanilla JavaScript."
+            en: "Interfaces and single-page applications built with HTML5, Tailwind CSS, and vanilla JavaScript.",
+            es: "Interfaces y aplicaciones SPA con HTML5, Tailwind CSS y JavaScript puro.",
+            fr: "Interfaces et applications monopages avec HTML5, Tailwind CSS et JavaScript pur.",
+            "zh-CN": "基于 HTML5、Tailwind CSS 与原生 JavaScript 构建的现代界面与单页应用。",
+            "zh-TW": "以 HTML5、Tailwind CSS 與原生 JavaScript 打造的現代介面與單頁應用。",
+            kk: "HTML5, Tailwind CSS және таза JavaScript негізіндегі интерфейстер мен қосымшалар.",
+            by: "Інтэрфейсы і аднастаронкавыя праграмы на HTML5, Tailwind CSS і чыстым JavaScript.",
+            uk: "Інтерфейси та односторінкові застосунки на HTML5, Tailwind CSS та чистому JavaScript.",
+            uz: "HTML5, Tailwind CSS va sof JavaScript asosidagi zamonaviy interfeys va veb-ilovalar."
           }
         },
         {
           icon: "fa-solid fa-server",
-          color: "text-sky-400 bg-sky-500/10 border-sky-500/20",
-          title: { ru: "Бэкенд и C#", en: "Backend & C#" },
+          color: "text-sky-400 bg-sky-500/15 border-sky-400/25",
+          title: {
+            ru: "Бэкенд и C#", en: "Backend & C#", es: "Backend y C#", fr: "Backend et C#",
+            "zh-CN": "后端与 C#", "zh-TW": "後端與 C#", kk: "Бэкенд және C#", by: "Бэкенд і C#", uk: "Бекенд і C#", uz: "Bekend va C#"
+          },
           text: {
             ru: "Серверные сервисы и CRM-системы на C# / ASP.NET Core, PostgreSQL, а также десктопные утилиты WinForms.",
-            en: "Server apps and CRM systems with C# / ASP.NET Core, PostgreSQL, plus desktop utilities in WinForms."
+            en: "Server apps and CRM systems with C# / ASP.NET Core, PostgreSQL, plus desktop utilities in WinForms.",
+            es: "Servicios y sistemas CRM con C# / ASP.NET Core, PostgreSQL y utilidades de escritorio WinForms.",
+            fr: "Services serveur et CRM avec C# / ASP.NET Core, PostgreSQL et utilitaires WinForms.",
+            "zh-CN": "基于 C# / ASP.NET Core 与 PostgreSQL 的服务端和 CRM 系统，以及 WinForms 桌面工具。",
+            "zh-TW": "基於 C# / ASP.NET Core 與 PostgreSQL 的後端與 CRM 系統，以及 WinForms 桌面工具。",
+            kk: "C# / ASP.NET Core, PostgreSQL негізіндегі серверлік жүйелер мен CRM, WinForms бағдарламалары.",
+            by: "Серверныя сэрвісы і CRM-сістэмы на C# / ASP.NET Core, PostgreSQL і ўтыліты WinForms.",
+            uk: "Серверні сервіси й CRM-системи на C# / ASP.NET Core, PostgreSQL та утиліти WinForms.",
+            uz: "C# / ASP.NET Core va PostgreSQL asosidagi server tizimlari, CRM va WinForms dasturlari."
           }
         },
         {
           icon: "fa-solid fa-gamepad",
-          color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
-          title: { ru: "Игры и эксперименты", en: "Games & Experiments" },
+          color: "text-purple-400 bg-purple-500/15 border-purple-400/25",
+          title: {
+            ru: "Игры и эксперименты", en: "Games & Experiments", es: "Juegos y Experimentos", fr: "Jeux et Expériences",
+            "zh-CN": "游戏与实验", "zh-TW": "遊戲與實驗", kk: "Ойындар мен эксперименттер", by: "Гульні і эксперыменты", uk: "Ігри та експерименти", uz: "O'yinlar va tajribalar"
+          },
           text: {
             ru: "2D-платформеры, аркадные файтинги, мини-игры и визуальные симуляции на HTML5 Canvas.",
-            en: "2D platformers, arcade fighting games, mini-games, and visual simulations on HTML5 Canvas."
+            en: "2D platformers, arcade fighting games, mini-games, and visual simulations on HTML5 Canvas.",
+            es: "Plataformas 2D, juegos arcade de lucha, minijuegos y simulaciones visuales en HTML5 Canvas.",
+            fr: "Jeux de plateforme 2D, combats arcade, mini-jeux et simulations sur HTML5 Canvas.",
+            "zh-CN": "基于 HTML5 Canvas 的 2D 平台游戏、街机格斗、小游戏与物理可视化模拟。",
+            "zh-TW": "基於 HTML5 Canvas 的 2D 平台遊戲、街機格鬥、小遊戲與物理視覺化模擬。",
+            kk: "HTML5 Canvas негізіндегі 2D-платформерлер, аркадалық ойындар және симуляциялар.",
+            by: "2D-платформеры, аркадныя файтынгі, міні-гульні і візуальныя сімуляцыі на HTML5 Canvas.",
+            uk: "2D-платформери, аркадні файтинги, мініігри та візуальні симуляції на HTML5 Canvas.",
+            uz: "HTML5 Canvas asosidagi 2D-platformerlar, arkada janglari, mini-o'yinlar va simulyatsiyalar."
           }
         }
       ],
@@ -687,102 +775,180 @@
     };
 
     const LANG_COLORS = {
-      JavaScript: "#f1e05a",
-      HTML: "#e34c26",
-      "C#": "#178600",
-      CSS: "#563d7c",
-      Python: "#3572A5",
-      TypeScript: "#3178c6"
+      JavaScript: "#f1e05a", HTML: "#e34c26", "C#": "#178600",
+      CSS: "#563d7c", Python: "#3572A5", TypeScript: "#3178c6"
     };
 
     const I18N = {
       ru: {
-        nav_projects: "Проекты",
-        nav_about: "О себе",
-        nav_contact: "Контакты",
-        hero_status: "Открыт к проектам",
-        hero_greeting: "Привет, я",
+        nav_projects: "Проекты", nav_about: "О себе", nav_contact: "Контакты",
+        hero_status: "Открыт к проектам", hero_greeting: "Привет, я",
         hero_subtitle: "Создаю веб-приложения, интерактивные инструменты, браузерные игры и десктопные утилиты на JavaScript, HTML/CSS и C#.",
         hero_cta_projects: "Смотреть проекты",
-        stat_projects: "Проектов",
-        stat_demos: "Живых демо",
-        stat_stars: "Звёзд",
-        stat_langs: "Языков",
-        projects_title: "Проекты",
-        projects_subtitle: "Все публичные разработки и эксперименты из моего GitHub.",
-        filter_all_langs: "Все",
-        cat_all: "Все категории",
-        cat_apps: "Веб-приложения и CRM",
-        cat_utils: "Утилиты",
-        cat_games: "Игры",
-        cat_experiments: "Эксперименты",
+        stat_projects: "Проектов", stat_demos: "Живых демо", stat_stars: "Звёзд", stat_langs: "Языков",
+        projects_title: "Проекты", projects_subtitle: "Все публичные разработки и эксперименты из моего GitHub.",
+        filter_all_langs: "Все", cat_all: "Все категории", cat_apps: "Веб-приложения и CRM", cat_utils: "Утилиты", cat_games: "Игры", cat_experiments: "Эксперименты",
         search_placeholder: "Поиск по названию или стеку...",
-        sort_featured: "Сначала избранные",
-        sort_demo: "Сначала с демо",
-        sort_stars: "По звёздам",
-        sort_name: "По алфавиту (A–Z)",
-        btn_code: "Код",
-        btn_demo: "Демо",
-        btn_details: "Подробнее",
-        badge_featured: "Избранное",
-        show_all: "Показать все",
-        show_less: "Свернуть до 9",
-        about_title: "О себе",
-        about_subtitle: "Направления, технологии и подход к разработке.",
-        stack_title: "Используемый стек",
-        contact_title: "Контакты",
-        contact_subtitle: "Связаться со мной и посмотреть другие площадки можно здесь.",
-        footer_rights: "Все проекты открыты на GitHub.",
-        shown_label: "Показано проектов:",
-        empty_label: "Проекты по заданному фильтру не найдены.",
-        sync_live: "Синхронизировано с GitHub",
-        sync_local: "Локальный каталог",
-        copied_toast: "Ссылка скопирована:",
-        updated_label: "Обновлён:"
+        sort_featured: "Сначала избранные", sort_demo: "Сначала с демо", sort_stars: "По звёздам", sort_name: "По алфавиту (A–Z)",
+        btn_code: "Код", btn_demo: "Демо", btn_details: "Подробнее", badge_featured: "Избранное",
+        show_all: "Показать все", show_less: "Свернуть до 9",
+        about_title: "О себе", about_subtitle: "Направления, технологии и подход к разработке.", stack_title: "Используемый стек",
+        contact_title: "Контакты", contact_subtitle: "Связаться со мной и посмотреть другие площадки можно здесь.",
+        footer_rights: "Все проекты открыты на GitHub.", shown_label: "Показано проектов:", empty_label: "Проекты по заданному фильтру не найдены.",
+        sync_live: "Синхронизировано с GitHub", sync_local: "Локальный каталог", copied_toast: "Ссылка скопирована:", updated_label: "Обновлён:"
       },
       en: {
-        nav_projects: "Projects",
-        nav_about: "About",
-        nav_contact: "Contact",
-        hero_status: "Open to projects",
-        hero_greeting: "Hi, I'm",
+        nav_projects: "Projects", nav_about: "About", nav_contact: "Contact",
+        hero_status: "Open to projects", hero_greeting: "Hi, I'm",
         hero_subtitle: "Building web apps, interactive tools, browser games, and desktop utilities with JavaScript, HTML/CSS, and C#.",
         hero_cta_projects: "View Projects",
-        stat_projects: "Projects",
-        stat_demos: "Live Demos",
-        stat_stars: "Stars",
-        stat_langs: "Languages",
-        projects_title: "Projects",
-        projects_subtitle: "All public repositories and experiments from my GitHub.",
-        filter_all_langs: "All",
-        cat_all: "All categories",
-        cat_apps: "Web Apps & CRM",
-        cat_utils: "Utilities",
-        cat_games: "Games",
-        cat_experiments: "Experiments",
+        stat_projects: "Projects", stat_demos: "Live Demos", stat_stars: "Stars", stat_langs: "Languages",
+        projects_title: "Projects", projects_subtitle: "All public repositories and experiments from my GitHub.",
+        filter_all_langs: "All", cat_all: "All categories", cat_apps: "Web Apps & CRM", cat_utils: "Utilities", cat_games: "Games", cat_experiments: "Experiments",
         search_placeholder: "Search by name or stack...",
-        sort_featured: "Featured first",
-        sort_demo: "Live demo first",
-        sort_stars: "Most stars",
-        sort_name: "Alphabetical (A–Z)",
-        btn_code: "Code",
-        btn_demo: "Demo",
-        btn_details: "Details",
-        badge_featured: "Featured",
-        show_all: "Show all",
-        show_less: "Show top 9",
-        about_title: "About",
-        about_subtitle: "Focus areas, tech stack, and engineering approach.",
-        stack_title: "Tech Stack",
-        contact_title: "Contact",
-        contact_subtitle: "Reach out or check out my other channels here.",
-        footer_rights: "All projects are open source on GitHub.",
-        shown_label: "Projects shown:",
-        empty_label: "No projects match your filter.",
-        sync_live: "Synced with GitHub",
-        sync_local: "Local catalog",
-        copied_toast: "Link copied:",
-        updated_label: "Updated:"
+        sort_featured: "Featured first", sort_demo: "Live demo first", sort_stars: "Most stars", sort_name: "Alphabetical (A–Z)",
+        btn_code: "Code", btn_demo: "Demo", btn_details: "Details", badge_featured: "Featured",
+        show_all: "Show all", show_less: "Show top 9",
+        about_title: "About", about_subtitle: "Focus areas, tech stack, and engineering approach.", stack_title: "Tech Stack",
+        contact_title: "Contact", contact_subtitle: "Reach out or check out my other channels here.",
+        footer_rights: "All projects are open source on GitHub.", shown_label: "Projects shown:", empty_label: "No projects match your filter.",
+        sync_live: "Synced with GitHub", sync_local: "Local catalog", copied_toast: "Link copied:", updated_label: "Updated:"
+      },
+      es: {
+        nav_projects: "Proyectos", nav_about: "Sobre mí", nav_contact: "Contacto",
+        hero_status: "Disponible para proyectos", hero_greeting: "Hola, soy",
+        hero_subtitle: "Desarrollo aplicaciones web, herramientas interactivas, juegos de navegador y utilidades con JavaScript, HTML/CSS y C#.",
+        hero_cta_projects: "Ver proyectos",
+        stat_projects: "Proyectos", stat_demos: "Demos en vivo", stat_stars: "Estrellas", stat_langs: "Lenguajes",
+        projects_title: "Proyectos", projects_subtitle: "Todos los repositorios públicos y experimentos en mi GitHub.",
+        filter_all_langs: "Todos", cat_all: "Todas las categorías", cat_apps: "Apps Web y CRM", cat_utils: "Utilidades", cat_games: "Juegos", cat_experiments: "Experimentos",
+        search_placeholder: "Buscar por nombre o stack...",
+        sort_featured: "Destacados primero", sort_demo: "Con demo primero", sort_stars: "Más estrellas", sort_name: "Alfabético (A–Z)",
+        btn_code: "Código", btn_demo: "Demo", btn_details: "Detalles", badge_featured: "Destacado",
+        show_all: "Mostrar todos", show_less: "Mostrar 9",
+        about_title: "Sobre mí", about_subtitle: "Áreas de enfoque, tecnologías y metodología.", stack_title: "Stack tecnológico",
+        contact_title: "Contacto", contact_subtitle: "Puedes contactarme o seguir mis canales aquí.",
+        footer_rights: "Todos los proyectos son abiertos en GitHub.", shown_label: "Proyectos mostrados:", empty_label: "No se encontraron proyectos.",
+        sync_live: "Sincronizado con GitHub", sync_local: "Catálogo local", copied_toast: "Enlace copiado:", updated_label: "Actualizado:"
+      },
+      fr: {
+        nav_projects: "Projets", nav_about: "À propos", nav_contact: "Contact",
+        hero_status: "Ouvert aux projets", hero_greeting: "Salut, je suis",
+        hero_subtitle: "Je crée des applications web, outils interactifs, jeux navigateur et utilitaires en JavaScript, HTML/CSS et C#.",
+        hero_cta_projects: "Voir les projets",
+        stat_projects: "Projets", stat_demos: "Démos live", stat_stars: "Étoiles", stat_langs: "Langages",
+        projects_title: "Projets", projects_subtitle: "Tous mes dépôts publics et expériences sur GitHub.",
+        filter_all_langs: "Tous", cat_all: "Toutes catégories", cat_apps: "Apps Web & CRM", cat_utils: "Utilitaires", cat_games: "Jeux", cat_experiments: "Expériences",
+        search_placeholder: "Rechercher par nom ou stack...",
+        sort_featured: "Mis en avant", sort_demo: "Démos d'abord", sort_stars: "Plus d'étoiles", sort_name: "Alphabétique (A–Z)",
+        btn_code: "Code", btn_demo: "Démo", btn_details: "Détails", badge_featured: "Vedette",
+        show_all: "Tout afficher", show_less: "Réduire à 9",
+        about_title: "À propos", about_subtitle: "Domaines, technologies et approche.", stack_title: "Stack technique",
+        contact_title: "Contact", contact_subtitle: "Retrouvez-moi et contactez-moi ici.",
+        footer_rights: "Tous les projets sont open source sur GitHub.", shown_label: "Projets affichés :", empty_label: "Aucun projet trouvé.",
+        sync_live: "Synchronisé avec GitHub", sync_local: "Catalogue local", copied_toast: "Lien copié :", updated_label: "Mis à jour :"
+      },
+      "zh-CN": {
+        nav_projects: "项目", nav_about: "关于我", nav_contact: "联系",
+        hero_status: "开放合作", hero_greeting: "你好，我是",
+        hero_subtitle: "使用 JavaScript、HTML/CSS 与 C# 构建 Web 应用、交互工具、浏览器游戏及桌面程序。",
+        hero_cta_projects: "查看项目",
+        stat_projects: "项目数", stat_demos: "在线演示", stat_stars: "星标", stat_langs: "语言",
+        projects_title: "项目", projects_subtitle: "来自我 GitHub 的所有公开项目与实验。",
+        filter_all_langs: "全部", cat_all: "全部分类", cat_apps: "Web 应用与 CRM", cat_utils: "实用工具", cat_games: "游戏", cat_experiments: "实验项目",
+        search_placeholder: "按名称或技术栈搜索...",
+        sort_featured: "精选优先", sort_demo: "有演示优先", sort_stars: "按星标数", sort_name: "按字母 (A–Z)",
+        btn_code: "源码", btn_demo: "演示", btn_details: "详情", badge_featured: "精选",
+        show_all: "显示全部", show_less: "收起至 9 个",
+        about_title: "关于我", about_subtitle: "开发方向、技术栈与工程理念。", stack_title: "技术栈",
+        contact_title: "联系方式", contact_subtitle: "欢迎通过以下渠道联系或关注我。",
+        footer_rights: "所有项目均已在 GitHub 开源。", shown_label: "已显示项目：", empty_label: "未找到匹配的项目。",
+        sync_live: "已与 GitHub 同步", sync_local: "本地目录", copied_toast: "已复制链接：", updated_label: "更新于："
+      },
+      "zh-TW": {
+        nav_projects: "專案", nav_about: "關於我", nav_contact: "聯絡",
+        hero_status: "開放合作", hero_greeting: "你好，我是",
+        hero_subtitle: "使用 JavaScript、HTML/CSS 與 C# 打造網頁應用、互動工具、瀏覽器遊戲與桌面程式。",
+        hero_cta_projects: "查看專案",
+        stat_projects: "專案數", stat_demos: "線上展示", stat_stars: "星標", stat_langs: "語言",
+        projects_title: "專案", projects_subtitle: "來自我 GitHub 的所有公開專案與實驗。",
+        filter_all_langs: "全部", cat_all: "全部分類", cat_apps: "網頁應用與 CRM", cat_utils: "實用工具", cat_games: "遊戲", cat_experiments: "實驗專案",
+        search_placeholder: "依名稱或技術搜尋...",
+        sort_featured: "精選優先", sort_demo: "線上展示優先", sort_stars: "依星標數", sort_name: "依字母 (A–Z)",
+        btn_code: "原始碼", btn_demo: "展示", btn_details: "詳情", badge_featured: "精選",
+        show_all: "顯示全部", show_less: "收合至 9 個",
+        about_title: "關於我", about_subtitle: "開發方向、技術棧與工程理念。", stack_title: "技術棧",
+        contact_title: "聯絡方式", contact_subtitle: "歡迎透過以下管道聯繫或關注我。",
+        footer_rights: "所有專案均已在 GitHub 開源。", shown_label: "已顯示專案：", empty_label: "找不到符合的專案。",
+        sync_live: "已與 GitHub 同步", sync_local: "本地目錄", copied_toast: "已複製連結：", updated_label: "更新於："
+      },
+      kk: {
+        nav_projects: "Жобалар", nav_about: "Өзім туралы", nav_contact: "Байланыс",
+        hero_status: "Жобаларға ашықпын", hero_greeting: "Сәлем, мен",
+        hero_subtitle: "JavaScript, HTML/CSS және C# тілдерінде веб-қосымшалар, құралдар, ойындар мен бағдарламалар жасаймын.",
+        hero_cta_projects: "Жобаларды көру",
+        stat_projects: "Жобалар", stat_demos: "Тікелей демо", stat_stars: "Жұлдыздар", stat_langs: "Тілдер",
+        projects_title: "Жобалар", projects_subtitle: "Менің GitHub-тағы барлық ашық жобаларым мен тәжірибелерім.",
+        filter_all_langs: "Барлығы", cat_all: "Барлық санаттар", cat_apps: "Веб-қосымшалар және CRM", cat_utils: "Құралдар", cat_games: "Ойындар", cat_experiments: "Эксперименттер",
+        search_placeholder: "Атауы немесе стек бойынша іздеу...",
+        sort_featured: "Алдымен таңдаулылар", sort_demo: "Алдымен демомен", sort_stars: "Жұлдыздар бойынша", sort_name: "Әліпби бойынша (A–Z)",
+        btn_code: "Код", btn_demo: "Демо", btn_details: "Толығырақ", badge_featured: "Таңдаулы",
+        show_all: "Барлығын көрсету", show_less: "9-ға дейін жинау",
+        about_title: "Өзім туралы", about_subtitle: "Бағыттар, технологиялар және әзірлеу тәсілі.", stack_title: "Қолданылатын стек",
+        contact_title: "Байланыс", contact_subtitle: "Менімен байланысу және басқа арналарды көру.",
+        footer_rights: "Барлық жобалар GitHub-та ашық.", shown_label: "Көрсетілген жобалар:", empty_label: "Сүзгі бойынша жоба табылмады.",
+        sync_live: "GitHub-пен синхрондалды", sync_local: "Жергілікті каталог", copied_toast: "Сілтеме көшірілді:", updated_label: "Жаңартылған:"
+      },
+      by: {
+        nav_projects: "Праекты", nav_about: "Пра сябе", nav_contact: "Кантакты",
+        hero_status: "Адкрыты да праектаў", hero_greeting: "Прывітанне, я",
+        hero_subtitle: "Ствараю вэб-праграмы, інтэрактыўныя інструменты, браўзерныя гульні і ўтыліты на JavaScript, HTML/CSS і C#.",
+        hero_cta_projects: "Глядзець праекты",
+        stat_projects: "Праектаў", stat_demos: "Жывых дэма", stat_stars: "Зорак", stat_langs: "Моў",
+        projects_title: "Праекты", projects_subtitle: "Усе публічныя распрацоўкі і эксперыменты з майго GitHub.",
+        filter_all_langs: "Усе", cat_all: "Усе катэгорыі", cat_apps: "Вэб-праграмы і CRM", cat_utils: "Утыліты", cat_games: "Гульні", cat_experiments: "Эксперыменты",
+        search_placeholder: "Пошук па назве або стэку...",
+        sort_featured: "Спачатку выбраныя", sort_demo: "Спачатку з дэма", sort_stars: "Па зорках", sort_name: "Па алфавіце (A–Z)",
+        btn_code: "Код", btn_demo: "Дэма", btn_details: "Падрабязней", badge_featured: "Выбранае",
+        show_all: "Паказаць усе", show_less: "Згарнуць да 9",
+        about_title: "Пра сябе", about_subtitle: "Напрамкі, тэхналогіі і падыход да распрацоўкі.", stack_title: "Выкарыстаны стэк",
+        contact_title: "Кантакты", contact_subtitle: "Звязацца са мной і паглядзець іншыя пляцоўкі можна тут.",
+        footer_rights: "Усе праекты адкрыты на GitHub.", shown_label: "Паказана праектаў:", empty_label: "Праекты па фільтры не знойдзены.",
+        sync_live: "Сінхранізавана з GitHub", sync_local: "Лакальны каталог", copied_toast: "Спасылка скапіявана:", updated_label: "Абноўлены:"
+      },
+      uk: {
+        nav_projects: "Проєкти", nav_about: "Про себе", nav_contact: "Контакти",
+        hero_status: "Відкритий до проєктів", hero_greeting: "Привіт, я",
+        hero_subtitle: "Створюю вебзастосунки, інтерактивні інструменти, браузерні ігри та утиліти на JavaScript, HTML/CSS і C#.",
+        hero_cta_projects: "Дивитись проєкти",
+        stat_projects: "Проєктів", stat_demos: "Живих демо", stat_stars: "Зірок", stat_langs: "Мов",
+        projects_title: "Проєкти", projects_subtitle: "Усі публічні розробки та експерименти з мого GitHub.",
+        filter_all_langs: "Усі", cat_all: "Усі категорії", cat_apps: "Вебзастосунки та CRM", cat_utils: "Утиліти", cat_games: "Ігри", cat_experiments: "Експерименти",
+        search_placeholder: "Пошук за назвою або стеком...",
+        sort_featured: "Спочатку обрані", sort_demo: "Спочатку з демо", sort_stars: "За зірками", sort_name: "За алфавітом (A–Z)",
+        btn_code: "Код", btn_demo: "Демо", btn_details: "Детальніше", badge_featured: "Обране",
+        show_all: "Показати всі", show_less: "Згорнути до 9",
+        about_title: "Про себе", about_subtitle: "Напрямки, технології та підхід до розробки.", stack_title: "Використаний стек",
+        contact_title: "Контакти", contact_subtitle: "Зв'язатися зі мною та переглянути інші майданчики можна тут.",
+        footer_rights: "Усі проєкти відкриті на GitHub.", shown_label: "Показано проєктів:", empty_label: "Проєкти за фільтром не знайдені.",
+        sync_live: "Синхронізовано з GitHub", sync_local: "Локальний каталог", copied_toast: "Посилання скопійовано:", updated_label: "Оновлено:"
+      },
+      uz: {
+        nav_projects: "Loyihalar", nav_about: "Men haqimda", nav_contact: "Aloqa",
+        hero_status: "Loyihalar uchun ochiqman", hero_greeting: "Salom, men",
+        hero_subtitle: "JavaScript, HTML/CSS va C# da veb-ilovalar, interaktiv vositalar, brauzer o'yinlari va dasturlar yarataman.",
+        hero_cta_projects: "Loyihalarni ko'rish",
+        stat_projects: "Loyihalar", stat_demos: "Jonli demo", stat_stars: "Yulduzlar", stat_langs: "Tillar",
+        projects_title: "Loyihalar", projects_subtitle: "GitHub profilimdagi barcha ochiq loyihalar va tajribalar.",
+        filter_all_langs: "Barchasi", cat_all: "Barcha toifalar", cat_apps: "Veb-ilovalar va CRM", cat_utils: "Vositalar", cat_games: "O'yinlar", cat_experiments: "Tajribalar",
+        search_placeholder: "Nomi yoki stek bo'yicha qidirish...",
+        sort_featured: "Avval saralanganlar", sort_demo: "Avval demoli", sort_stars: "Yulduzlar bo'yicha", sort_name: "Alifbo bo'yicha (A–Z)",
+        btn_code: "Kod", btn_demo: "Demo", btn_details: "Batafsil", badge_featured: "Saralangan",
+        show_all: "Barchasini ko'rsatish", show_less: "9 tagacha yig'ish",
+        about_title: "Men haqimda", about_subtitle: "Yo'nalishlar, texnologiyalar va yondashuv.", stack_title: "Texnologiyalar steki",
+        contact_title: "Aloqa", contact_subtitle: "Men bilan bog'lanish va boshqa sahifalarimni ko'rish.",
+        footer_rights: "Barcha loyihalar GitHub'da ochiq.", shown_label: "Ko'rsatilgan loyihalar:", empty_label: "Filtr bo'yicha loyiha topilmadi.",
+        sync_live: "GitHub bilan sinxronlandi", sync_local: "Mahalliy katalog", copied_toast: "Havola nusxalandi:", updated_label: "Yangilangan:"
       }
     };
 
@@ -798,10 +964,19 @@
 
     try {
       const savedLang = localStorage.getItem("zhr444_lang");
-      if (savedLang === "ru" || savedLang === "en") currentLang = savedLang;
+      if (LANGUAGES.some((l) => l.key === savedLang)) currentLang = savedLang;
       const savedTheme = localStorage.getItem("zhr444_theme");
       if (savedTheme === "light" || savedTheme === "dark") currentTheme = savedTheme;
     } catch (_) {}
+
+    function getLangMeta(key) {
+      return LANGUAGES.find((l) => l.key === key) || LANGUAGES[0];
+    }
+
+    function getLocalizedText(obj, fallback = "") {
+      if (!obj) return fallback;
+      return obj[currentLang] || obj.en || obj.ru || fallback;
+    }
 
     function showToast(message) {
       const toast = document.getElementById("toast");
@@ -809,9 +984,7 @@
       toast.textContent = message;
       toast.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 2400);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
     }
 
     function copyText(text) {
@@ -852,17 +1025,75 @@
     function updateClock() {
       const el = document.querySelector("#liveClock span");
       if (!el) return;
-      const now = new Date();
-      el.textContent = now.toLocaleTimeString(currentLang === "ru" ? "ru-RU" : "en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
+      const meta = getLangMeta(currentLang);
+      el.textContent = new Date().toLocaleTimeString(meta.locale, {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
       });
     }
 
+    function renderLangDropdown() {
+      const dd = document.getElementById("langDropdown");
+      const flagEl = document.getElementById("langFlag");
+      const codeEl = document.getElementById("langCode");
+      const meta = getLangMeta(currentLang);
+      if (flagEl) flagEl.textContent = meta.flag;
+      if (codeEl) codeEl.textContent = meta.code;
+      if (!dd) return;
+
+      dd.innerHTML = LANGUAGES.map((l) => {
+        const active = l.key === currentLang;
+        return `
+          <button
+            type="button"
+            data-lang-choice="${l.key}"
+            class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+              active
+                ? "bg-indigo-500/25 text-white border border-indigo-400/40"
+                : "text-slate-300 hover:bg-white/10 hover:text-white border border-transparent"
+            }"
+            role="option"
+            aria-selected="${active}"
+          >
+            <span class="flex items-center gap-2.5">
+              <span class="text-base leading-none">${l.flag}</span>
+              <span>${l.name}</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${l.code}</span>
+              ${active ? '<i class="fa-solid fa-check text-indigo-400 text-[10px]"></i>' : ''}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      dd.querySelectorAll("[data-lang-choice]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("data-lang-choice");
+          if (next) {
+            currentLang = next;
+            try { localStorage.setItem("zhr444_lang", currentLang); } catch (_) {}
+            closeLangDropdown();
+            applyI18n();
+            renderStats();
+            renderProjects();
+            renderAbout();
+            updateClock();
+          }
+        });
+      });
+    }
+
+    function closeLangDropdown() {
+      const dd = document.getElementById("langDropdown");
+      const toggle = document.getElementById("langToggle");
+      if (dd) dd.classList.add("hidden");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    }
+
     function applyI18n() {
-      const dict = I18N[currentLang];
-      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang] || I18N.en;
+      const meta = getLangMeta(currentLang);
+      document.documentElement.lang = meta.key;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
@@ -871,8 +1102,7 @@
         const key = el.getAttribute("data-i18n-placeholder");
         if (dict[key]) el.setAttribute("placeholder", dict[key]);
       });
-      const toggle = document.getElementById("langToggle");
-      if (toggle) toggle.textContent = currentLang === "ru" ? "EN" : "RU";
+      renderLangDropdown();
       const syncEl = document.getElementById("syncStatus");
       if (syncEl) syncEl.textContent = isLiveSynced ? dict.sync_live : dict.sync_local;
     }
@@ -880,21 +1110,16 @@
     function renderStats() {
       const container = document.getElementById("heroStats");
       if (!container) return;
-      const dict = I18N[currentLang];
-      const totalProjects = allProjects.length;
-      const totalDemos = allProjects.filter((p) => Boolean(p.site)).length;
-      const totalStars = allProjects.reduce((acc, p) => acc + (p.stars || 0), 0);
-      const totalLangs = new Set(allProjects.map((p) => p.language).filter(Boolean)).size;
-
+      const dict = I18N[currentLang] || I18N.en;
       const items = [
-        { label: dict.stat_projects, value: totalProjects, icon: "fa-solid fa-folder-open text-indigo-400" },
-        { label: dict.stat_demos, value: totalDemos, icon: "fa-solid fa-globe text-sky-400" },
-        { label: dict.stat_stars, value: totalStars, icon: "fa-solid fa-star text-amber-400" },
-        { label: dict.stat_langs, value: totalLangs, icon: "fa-solid fa-code text-purple-400" }
+        { label: dict.stat_projects, value: allProjects.length, icon: "fa-solid fa-folder-open text-indigo-400" },
+        { label: dict.stat_demos, value: allProjects.filter((p) => Boolean(p.site)).length, icon: "fa-solid fa-globe text-sky-400" },
+        { label: dict.stat_stars, value: allProjects.reduce((a, p) => a + (p.stars || 0), 0), icon: "fa-solid fa-star text-amber-400" },
+        { label: dict.stat_langs, value: new Set(allProjects.map((p) => p.language).filter(Boolean)).size, icon: "fa-solid fa-code text-purple-400" }
       ];
 
       container.innerHTML = items.map((item) => `
-        <div class="glass-card rounded-2xl p-4 text-center">
+        <div class="glass-card rounded-3xl p-4 text-center">
           <div class="flex items-center justify-center gap-2 text-2xl font-extrabold text-white">
             <i class="${item.icon} text-base"></i>
             <span>${item.value}</span>
@@ -910,26 +1135,17 @@
         const matchLang = currentLangFilter === "all" || p.language === currentLangFilter;
         const matchCat = currentCatFilter === "all" || p.category === currentCatFilter;
         const stackText = (p.stack || []).join(" ").toLowerCase();
-        const matchSearch = !q ||
-          p.name.toLowerCase().includes(q) ||
-          (p.description[currentLang] || "").toLowerCase().includes(q) ||
-          stackText.includes(q);
+        const desc = getLocalizedText(p.description, "").toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || desc.includes(q) || stackText.includes(q);
         return matchLang && matchCat && matchSearch;
       });
 
       list.sort((a, b) => {
-        if (currentSort === "featured") {
-          return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars - a.stars);
-        }
-        if (currentSort === "demo") {
-          return (b.site ? 1 : 0) - (a.site ? 1 : 0) || (b.stars - a.stars);
-        }
-        if (currentSort === "stars") {
-          return (b.stars - a.stars) || a.name.localeCompare(b.name);
-        }
+        if (currentSort === "featured") return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars - a.stars);
+        if (currentSort === "demo") return (b.site ? 1 : 0) - (a.site ? 1 : 0) || (b.stars - a.stars);
+        if (currentSort === "stars") return (b.stars - a.stars) || a.name.localeCompare(b.name);
         return a.name.localeCompare(b.name);
       });
-
       return list;
     }
 
@@ -940,16 +1156,14 @@
       const toggleBtn = document.getElementById("toggleShowAllBtn");
       if (!grid) return;
 
-      const dict = I18N[currentLang];
+      const dict = I18N[currentLang] || I18N.en;
       const filtered = getFilteredAndSortedProjects();
       const isDefaultUnfiltered = currentLangFilter === "all" && currentCatFilter === "all" && !searchQuery.trim();
       const visibleList = (isDefaultUnfiltered && !showAllProjects && filtered.length > 9)
         ? filtered.slice(0, 9)
         : filtered;
 
-      if (countEl) {
-        countEl.textContent = `${dict.shown_label} ${visibleList.length} / ${filtered.length}`;
-      }
+      if (countEl) countEl.textContent = `${dict.shown_label} ${visibleList.length} / ${filtered.length}`;
 
       if (showMoreWrap && toggleBtn) {
         if (isDefaultUnfiltered && filtered.length > 9) {
@@ -963,30 +1177,30 @@
       }
 
       if (visibleList.length === 0) {
-        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">${dict.empty_label}</div>`;
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center text-slate-400 text-sm">${dict.empty_label}</div>`;
         return;
       }
 
       grid.innerHTML = visibleList.map((p) => {
         const featuredBadge = p.featured
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">
                <i class="fa-solid fa-bolt text-[9px]"></i>${dict.badge_featured}
              </span>`
           : "";
 
         const demoBtn = p.site
-          ? `<a href="${p.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 transition-colors">
+          ? `<a href="${p.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-400/30 transition-colors">
                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                <span>${dict.btn_demo}</span>
              </a>`
           : "";
 
         const stackTags = (p.stack || []).slice(0, 3).map((tag) =>
-          `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-900/90 border border-slate-800 text-slate-400">${tag}</span>`
+          `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/5 border border-white/10 text-slate-300">${tag}</span>`
         ).join("");
 
         return `
-          <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 reveal visible">
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 reveal visible">
             <div>
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex flex-wrap items-center gap-2 min-w-0">
@@ -998,22 +1212,22 @@
                   ${p.stars}
                 </span>
               </div>
-              <p class="text-sm text-slate-400 leading-relaxed mb-3">${p.description[currentLang]}</p>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">${getLocalizedText(p.description)}</p>
               <div class="flex flex-wrap gap-1.5">${stackTags}</div>
             </div>
 
-            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
                 <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${p.languageColor};"></span>
                 ${p.language}
               </span>
 
               <div class="flex items-center gap-1.5">
-                <button type="button" data-project-name="${p.name}" class="open-modal-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors cursor-pointer">
+                <button type="button" data-project-name="${p.name}" class="open-modal-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-colors cursor-pointer">
                   ${dict.btn_details}
                 </button>
                 ${demoBtn}
-                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition-colors">
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-colors">
                   <i class="fa-brands fa-github"></i>
                   <span>${dict.btn_code}</span>
                 </a>
@@ -1036,18 +1250,19 @@
       const modal = document.getElementById("projectModal");
       const content = document.getElementById("modalContent");
       if (!modal || !content) return;
-      const dict = I18N[currentLang];
+      const dict = I18N[currentLang] || I18N.en;
+      const meta = getLangMeta(currentLang);
 
       const stackPills = (project.stack || []).map((t) =>
-        `<span class="px-2.5 py-1 rounded-lg text-xs bg-slate-900 border border-slate-800 text-slate-300">${t}</span>`
+        `<span class="px-3 py-1 rounded-full text-xs bg-white/10 border border-white/15 text-slate-200">${t}</span>`
       ).join("");
 
       const updatedHtml = project.updatedAt
-        ? `<span class="text-xs text-slate-400">${dict.updated_label} ${new Date(project.updatedAt).toLocaleDateString(currentLang === "ru" ? "ru-RU" : "en-US")}</span>`
+        ? `<span class="text-xs text-slate-400">${dict.updated_label} ${new Date(project.updatedAt).toLocaleDateString(meta.locale)}</span>`
         : "";
 
       const demoHtml = project.site
-        ? `<a href="${project.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+        ? `<a href="${project.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
              <i class="fa-solid fa-arrow-up-right-from-square"></i>
              <span>${dict.btn_demo}</span>
            </a>`
@@ -1064,12 +1279,12 @@
             </span>
           </div>
           <h3 class="text-2xl font-extrabold text-white mb-3">${project.name}</h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">${project.description[currentLang]}</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">${getLocalizedText(project.description)}</p>
           <div class="flex flex-wrap gap-2 mb-4">${stackPills}</div>
           ${updatedHtml ? `<div class="mb-5">${updatedHtml}</div>` : ""}
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
             ${demoHtml}
-            <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-colors">
+            <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors">
               <i class="fa-brands fa-github"></i>
               <span>${dict.btn_code}</span>
             </a>
@@ -1093,18 +1308,18 @@
       const stackList = document.getElementById("techStackList");
       if (grid) {
         grid.innerHTML = DATA.about.map((item) => `
-          <div class="glass-card rounded-2xl p-6 reveal visible">
-            <div class="w-11 h-11 rounded-xl border flex items-center justify-center mb-4 ${item.color}">
+          <div class="glass-card rounded-3xl p-6 reveal visible">
+            <div class="w-11 h-11 rounded-2xl border flex items-center justify-center mb-4 ${item.color}">
               <i class="${item.icon} text-lg"></i>
             </div>
-            <h3 class="font-bold text-white text-base mb-2">${item.title[currentLang]}</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">${item.text[currentLang]}</p>
+            <h3 class="font-bold text-white text-base mb-2">${getLocalizedText(item.title)}</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">${getLocalizedText(item.text)}</p>
           </div>
         `).join("");
       }
       if (stackList) {
         stackList.innerHTML = DATA.techStack.map((tech) => `
-          <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300">
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 border border-white/15 text-slate-200">
             ${tech}
           </span>
         `).join("");
@@ -1116,17 +1331,17 @@
       const footerLinks = document.getElementById("footerLinks");
       if (grid) {
         grid.innerHTML = DATA.contacts.map((c) => `
-          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+          <div class="glass-card rounded-3xl p-5 flex items-center justify-between gap-3">
             <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 flex-1 group">
-              <div class="w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700/70 flex items-center justify-center text-${c.color} shrink-0">
+              <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-${c.color} shrink-0">
                 <i class="${c.icon} text-lg"></i>
               </div>
               <div class="min-w-0">
                 <div class="font-semibold text-white text-sm group-hover:text-indigo-400 transition-colors">${c.name}</div>
-                <div class="text-xs text-slate-500 truncate">${c.url.replace("https://", "")}</div>
+                <div class="text-xs text-slate-400 truncate">${c.url.replace("https://", "")}</div>
               </div>
             </a>
-            <button type="button" data-copy-url="${c.url}" class="copy-contact-btn w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Copy link">
+            <button type="button" data-copy-url="${c.url}" class="copy-contact-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Copy link">
               <i class="fa-regular fa-copy text-xs"></i>
             </button>
           </div>
@@ -1141,7 +1356,7 @@
       }
       if (footerLinks) {
         footerLinks.innerHTML = DATA.contacts.map((c) => `
-          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition-colors">${c.name}</a>
+          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">${c.name}</a>
         `).join("");
       }
     }
@@ -1150,14 +1365,14 @@
       document.querySelectorAll(".lang-filter-btn").forEach((btn) => {
         const active = btn.getAttribute("data-lang") === currentLangFilter;
         btn.className = active
-          ? "lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors cursor-pointer"
-          : "lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer";
+          ? "lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition-colors cursor-pointer"
+          : "lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15 hover:bg-white/15 transition-colors cursor-pointer";
       });
       document.querySelectorAll(".cat-filter-btn").forEach((btn) => {
         const active = btn.getAttribute("data-cat") === currentCatFilter;
         btn.className = active
-          ? "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition-colors cursor-pointer"
-          : "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer";
+          ? "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 transition-colors cursor-pointer"
+          : "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition-colors cursor-pointer";
       });
     }
 
@@ -1176,9 +1391,7 @@
           if (existing) {
             existing.stars = repo.stargazers_count ?? existing.stars;
             existing.updatedAt = repo.updated_at || null;
-            if (!existing.site && repo.homepage) {
-              existing.site = repo.homepage;
-            }
+            if (!existing.site && repo.homepage) existing.site = repo.homepage;
           } else {
             const lang = repo.language || "HTML";
             allProjects.push({
@@ -1204,9 +1417,7 @@
         applyI18n();
         renderStats();
         renderProjects();
-      } catch (_) {
-        // Fallback silently to local catalog
-      }
+      } catch (_) {}
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1233,17 +1444,21 @@
       }
 
       const langToggle = document.getElementById("langToggle");
-      if (langToggle) {
-        langToggle.addEventListener("click", () => {
-          currentLang = currentLang === "ru" ? "en" : "ru";
-          try { localStorage.setItem("zhr444_lang", currentLang); } catch (_) {}
-          applyI18n();
-          renderStats();
-          renderProjects();
-          renderAbout();
-          updateClock();
+      const langDropdown = document.getElementById("langDropdown");
+      const langSwitcherWrap = document.getElementById("langSwitcherWrap");
+      if (langToggle && langDropdown) {
+        langToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isHidden = langDropdown.classList.contains("hidden");
+          langDropdown.classList.toggle("hidden", !isHidden);
+          langToggle.setAttribute("aria-expanded", String(isHidden));
         });
       }
+      document.addEventListener("click", (e) => {
+        if (langSwitcherWrap && !langSwitcherWrap.contains(e.target)) {
+          closeLangDropdown();
+        }
+      });
 
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
@@ -1303,7 +1518,10 @@
         });
       }
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeProjectModal();
+        if (e.key === "Escape") {
+          closeProjectModal();
+          closeLangDropdown();
+        }
       });
 
       const backToTop = document.getElementById("backToTop");
