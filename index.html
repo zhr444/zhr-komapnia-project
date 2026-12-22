@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#070b14" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="zhr444 — Портфолио и проекты" />
-  <meta property="og:description" content="Все публичные проекты zhr444 на GitHub: веб-приложения, утилиты, игры и C#-разработки." />
+  <meta property="og:description" content="Все публичные проекты zhr444 на GitHub и GitVerse с прямым запуском сайтов на GitHub Pages." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='34'%3EZ%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -69,6 +69,7 @@
     body.light-theme .text-slate-300 { color: #334155 !important; }
     body.light-theme .text-slate-400 { color: #475569 !important; }
     body.light-theme .text-slate-500 { color: #64748b !important; }
+    body.light-theme .site-open-btn { color: #ffffff !important; }
     body.light-theme .bg-slate-900,
     body.light-theme .bg-slate-900\/80,
     body.light-theme .bg-slate-900\/90,
@@ -182,7 +183,6 @@
   <header class="sticky top-0 z-40 liquid-bar">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 shrink-0">
-        <!-- macOS traffic lights -->
         <div class="hidden sm:flex items-center gap-1.5 mr-1" aria-hidden="true">
           <span class="w-3 h-3 rounded-full bg-rose-500/90 shadow-inner"></span>
           <span class="w-3 h-3 rounded-full bg-amber-400/90 shadow-inner"></span>
@@ -275,7 +275,7 @@
         Создаю веб-приложения, интерактивные инструменты, браузерные игры и десктопные утилиты на JavaScript, HTML/CSS и C#.
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
         <a
           href="#projects"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-blue-500 hover:from-indigo-500 hover:to-blue-400 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all"
@@ -287,10 +287,19 @@
           href="https://github.com/zhr444"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-card text-slate-200 font-semibold text-sm"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full glass-card text-slate-200 font-semibold text-sm"
         >
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
+        </a>
+        <a
+          href="https://gitverse.ru/zhr444"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full glass-card text-emerald-300 font-semibold text-sm"
+        >
+          <i class="fa-solid fa-code-branch"></i>
+          <span>GitVerse</span>
         </a>
       </div>
 
@@ -307,7 +316,7 @@
             <span id="syncStatus" class="text-[11px] font-medium px-3 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-300 backdrop-blur-md"></span>
           </div>
           <p data-i18n="projects_subtitle" class="text-slate-400 text-sm sm:text-base mt-1.5">
-            Все публичные разработки и эксперименты из моего GitHub.
+            Нажми «Открыть сайт», чтобы запустить проект прямо в браузере без перехода на GitHub.
           </p>
         </div>
 
@@ -325,10 +334,13 @@
           <button type="button" data-lang="C#" class="lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15 hover:bg-white/15 transition-colors cursor-pointer">
             C#
           </button>
+          <button type="button" data-lang="CSS" class="lang-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15 hover:bg-white/15 transition-colors cursor-pointer">
+            CSS
+          </button>
         </div>
       </div>
 
-      <!-- Категории -->
+      <!-- Категории + Быстрый фильтр «Только с сайтом» -->
       <div class="flex flex-wrap items-center gap-2 mb-5" id="catFilterBar">
         <button type="button" data-cat="all" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 transition-colors cursor-pointer" data-i18n="cat_all">
           Все категории
@@ -344,6 +356,14 @@
         </button>
         <button type="button" data-cat="experiments" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition-colors cursor-pointer" data-i18n="cat_experiments">
           Эксперименты
+        </button>
+        <button
+          id="liveOnlyToggle"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-emerald-300 border border-emerald-400/25 hover:bg-emerald-500/15 transition-colors cursor-pointer"
+        >
+          <i class="fa-solid fa-globe text-[11px]"></i>
+          <span data-i18n="filter_live_only">Только с сайтом</span>
         </button>
       </div>
 
@@ -366,8 +386,8 @@
             aria-label="Sort projects"
             class="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-medium text-slate-200 backdrop-blur-md focus:outline-none focus:border-indigo-400 cursor-pointer"
           >
+            <option value="demo" class="bg-slate-900 text-white" data-i18n="sort_demo">Сначала с сайтом</option>
             <option value="featured" class="bg-slate-900 text-white" data-i18n="sort_featured">Сначала избранные</option>
-            <option value="demo" class="bg-slate-900 text-white" data-i18n="sort_demo">Сначала с демо</option>
             <option value="stars" class="bg-slate-900 text-white" data-i18n="sort_stars">По звёздам</option>
             <option value="name" class="bg-slate-900 text-white" data-i18n="sort_name">По алфавиту (A–Z)</option>
           </select>
@@ -413,14 +433,14 @@
         </p>
       </div>
 
-      <div id="contactGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+      <div id="contactGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
   </main>
 
   <footer class="relative z-10 border-t border-white/10 mt-10 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <p>© <span id="footerYear"></span> zhr444. <span data-i18n="footer_rights">Все проекты открыты на GitHub.</span></p>
-      <div id="footerLinks" class="flex items-center gap-5"></div>
+      <p>© <span id="footerYear"></span> zhr444. <span data-i18n="footer_rights">Все проекты открыты на GitHub и GitVerse.</span></p>
+      <div id="footerLinks" class="flex flex-wrap items-center gap-5"></div>
     </div>
   </footer>
 
@@ -470,8 +490,94 @@
     const DATA = {
       name: "zhr444",
       github: "zhr444",
+      gitverse: "https://gitverse.ru/zhr444",
 
       projects: [
+        {
+          name: "Zen-Studio",
+          url: "https://github.com/zhr444/Zen-Studio",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "apps", featured: true,
+          stack: ["HTML5", "AMOLED Dark", "Offline SPA"],
+          description: {
+            ru: "Дзен-Студия — интерактивное антистресс-веб-приложение в тёмной AMOLED-теме для смартфонов и браузера (работает полностью офлайн).",
+            en: "Zen Studio — interactive anti-stress web app in dark AMOLED theme, built as a standalone offline-ready HTML app."
+          }
+        },
+        {
+          name: "TaskPulse",
+          url: "https://github.com/zhr444/TaskPulse",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "apps", featured: true,
+          stack: ["JavaScript", "macOS 27 Glass", "LocalStorage"],
+          description: {
+            ru: "TaskPulse — планировщик задач, расписания и дедлайнов в стиле macOS 27 Liquid Glass с хранением данных в localStorage.",
+            en: "TaskPulse — tasks, schedule, and deadline planner styled in macOS 27 Liquid Glass with localStorage persistence."
+          }
+        },
+        {
+          name: "SkySeed-3D",
+          url: "https://github.com/zhr444/SkySeed-3D",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "games", featured: true,
+          stack: ["JavaScript", "Three.js", "3D / Voxel"],
+          description: {
+            ru: "AeroVoxel — интерактивный 3D-генератор процедурных миров, аркадный полёт на истребителе и воксельное строительство прямо в браузере.",
+            en: "AeroVoxel — interactive 3D procedural world generator, arcade fighter flight, and voxel building right in the browser."
+          }
+        },
+        {
+          name: "finplan_project",
+          url: "https://github.com/zhr444/finplan_project",
+          site: null,
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "apps", featured: true,
+          stack: ["HTML5", "JavaScript", "macOS 27 Glass"],
+          description: {
+            ru: "ФинПлан — калькулятор личных финансов и бюджета с интерфейсом в стиле macOS 27 Liquid Glass.",
+            en: "FinPlan — personal finance and budget calculator styled in macOS 27 Liquid Glass."
+          }
+        },
+        {
+          name: "subscription-tracker",
+          url: "https://gitverse.ru/zhr444/subscription-tracker",
+          site: null,
+          source: "GitVerse",
+          language: "HTML", languageColor: "#e34c26", stars: 0,
+          category: "utils", featured: false,
+          stack: ["HTML5", "JavaScript", "GitVerse"],
+          description: {
+            ru: "Трекер подписок — веб-утилита для учёта регулярных сервисов и расходов (опубликован на GitVerse).",
+            en: "Subscription Tracker — web utility for tracking recurring subscriptions and costs (hosted on GitVerse)."
+          }
+        },
+        {
+          name: "qr-generator",
+          url: "https://github.com/zhr444/qr-generator",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "utils", featured: true,
+          stack: ["JavaScript", "QR Code", "macOS Style"],
+          description: {
+            ru: "QR Code Generator — генератор QR-кодов из ссылок в стиле macOS.",
+            en: "QR Code Generator — link-to-QR generator styled in macOS aesthetics."
+          }
+        },
+        {
+          name: "guest-wifi-portal",
+          url: "https://github.com/zhr444/guest-wifi-portal",
+          site: null,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "apps", featured: false,
+          stack: ["JavaScript", "HTML5", "Captive Portal"],
+          description: {
+            ru: "Гостевой Wi-Fi Портал (Подписка) — статический веб-портал для гостевого доступа к Wi-Fi.",
+            en: "Guest Wi-Fi Portal — static web portal for guest Wi-Fi access and subscription."
+          }
+        },
         {
           name: "OfficeManager",
           url: "https://github.com/zhr444/OfficeManager",
@@ -479,88 +585,106 @@
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "apps", featured: true,
           stack: ["HTML5", "CSS3", "JavaScript", "Mini-CRM"],
-          description: { ru: "DiaLog Workspace — корпоративная mini-CRM для управления офисом, задачами и аналитики.", en: "DiaLog Workspace — corporate mini-CRM for office management, tasks, and analytics." }
-        },
-        {
-          name: "StudyPlanner",
-          url: "https://github.com/zhr444/StudyPlanner",
-          site: null,
-          language: "HTML", languageColor: "#e34c26", stars: 0,
-          category: "apps", featured: true,
-          stack: ["ASP.NET Core 8", "PostgreSQL", "Tailwind CSS", "JS"],
-          description: { ru: "Full-stack система управления учебными задачами и дедлайнами (ASP.NET Core + PostgreSQL).", en: "Full-stack academic task and deadline management system (ASP.NET Core + PostgreSQL)." }
+          description: {
+            ru: "DiaLog Workspace — корпоративная mini-CRM для управления офисом, задачами сотрудников и аналитики продуктивности.",
+            en: "DiaLog Workspace — corporate mini-CRM for office management, employee tasks, and productivity analytics."
+          }
         },
         {
           name: "FinFlow_Project",
           url: "https://github.com/zhr444/FinFlow_Project",
           site: null,
           language: "JavaScript", languageColor: "#f1e05a", stars: 0,
-          category: "apps", featured: true,
-          stack: ["JavaScript", "REST API", "Frontend + Backend"],
-          description: { ru: "Full-stack веб-приложение для учёта и отслеживания личных финансов.", en: "Full-stack web application for tracking personal finances." }
+          category: "apps", featured: false,
+          stack: ["JavaScript", "REST API", "Fullstack"],
+          description: {
+            ru: "FinFlow — full-stack веб-приложение для учёта и отслеживания личных доходов и расходов.",
+            en: "FinFlow — full-stack web application for tracking personal income and expenses."
+          }
         },
         {
           name: "DiaLog",
           url: "https://github.com/zhr444/DiaLog",
           site: null,
-          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-          category: "apps", featured: true,
-          stack: ["JavaScript", "HTML5", "CSS3"],
-          description: { ru: "Веб-приложение для ведения диалогов и логов.", en: "Web app for keeping dialogues and logs." }
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "apps", featured: false,
+          stack: ["JavaScript", "Fullstack", "Health Log"],
+          description: {
+            ru: "DiaLog — Дневник Диабетика: full-stack веб-приложение для удобного мониторинга уровня сахара в крови.",
+            en: "DiaLog — Diabetic Diary: modern full-stack web app for tracking blood sugar levels."
+          }
         },
         {
           name: "MiniCRM",
           url: "https://github.com/zhr444/MiniCRM",
           site: null,
           language: "C#", languageColor: "#178600", stars: 0,
-          category: "apps", featured: true,
-          stack: ["C#", "ASP.NET", "wwwroot"],
-          description: { ru: "Лёгкое full-stack веб-приложение для управления базой клиентов на C# / ASP.NET.", en: "Lightweight full-stack client management web app built with C# / ASP.NET." }
+          category: "apps", featured: false,
+          stack: ["C#", "ASP.NET", "CRM"],
+          description: {
+            ru: "Mini-CRM — легковесное full-stack веб-приложение для управления базой клиентов на C# / ASP.NET.",
+            en: "Mini-CRM — lightweight full-stack client management web app built with C# / ASP.NET."
+          }
         },
         {
           name: "password-generator",
           url: "https://github.com/zhr444/password-generator",
           site: "https://zhr444.github.io/password-generator/",
-          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          language: "CSS", languageColor: "#563d7c", stars: 0,
           category: "utils", featured: true,
-          stack: ["JavaScript", "HTML5", "GitHub Pages"],
-          description: { ru: "Генератор паролей с настройками сложности.", en: "Password generator with complexity options." }
+          stack: ["CSS3", "JavaScript", "GitHub Pages"],
+          description: {
+            ru: "Генератор паролей — надёжный и быстрый генератор паролей с настройками сложности.",
+            en: "Password Generator — fast and reliable password generator with complexity options."
+          }
         },
         {
           name: "stream-pomodoro",
           url: "https://github.com/zhr444/stream-pomodoro",
           site: "https://zhr444.github.io/stream-pomodoro/",
-          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "utils", featured: false,
           stack: ["JavaScript", "Timer", "GitHub Pages"],
-          description: { ru: "Помодоро-таймер для стримов.", en: "Pomodoro timer for streams." }
+          description: {
+            ru: "Таймер Pomodoro — продвинутый и глубоко настраиваемый таймер Помодоро для стримов и работы.",
+            en: "Pomodoro Timer — customizable Pomodoro timer built for streams and deep work."
+          }
         },
         {
           name: "Format_Converter",
           url: "https://github.com/zhr444/Format_Converter",
           site: null,
-          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "utils", featured: false,
-          stack: ["JavaScript", "Files", "Browser"],
-          description: { ru: "Конвертер форматов файлов.", en: "File format converter." }
+          stack: ["JavaScript", "Units & Currency", "Browser"],
+          description: {
+            ru: "Универсальный Конвертер PRO — конвертация физических величин, объёмов данных, времени и курсов валют.",
+            en: "Universal Converter PRO — converts physical units, data sizes, time, and currency rates."
+          }
         },
         {
           name: "Task-Tracker",
           url: "https://github.com/zhr444/Task-Tracker",
           site: "https://zhr444.github.io/Task-Tracker/",
-          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "apps", featured: false,
-          stack: ["JavaScript", "LocalStorage", "GitHub Pages"],
-          description: { ru: "Трекер задач для повседневного использования.", en: "Task tracker for everyday use." }
+          stack: ["JavaScript", "Kanban", "GitHub Pages"],
+          description: {
+            ru: "Канбан-доска (Task Tracker) — лёгкое и быстрое веб-приложение для управления задачами по Kanban.",
+            en: "Task Tracker — fast Kanban board web app for everyday task management."
+          }
         },
         {
           name: "retro-hub",
           url: "https://github.com/zhr444/retro-hub",
           site: "https://zhr444.github.io/retro-hub/",
-          language: "JavaScript", languageColor: "#f1e05a", stars: 1,
-          category: "apps", featured: false,
-          stack: ["JavaScript", "Retro UI", "GitHub Pages"],
-          description: { ru: "Хаб в ретро-стиле.", en: "Retro-styled hub." }
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
+          category: "games", featured: false,
+          stack: ["JavaScript", "10-in-1 Games", "GitHub Pages"],
+          description: {
+            ru: "Retro Game Hub — коллекция из 10 классических аркадных, карточных и настольных игр в одном браузерном приложении.",
+            en: "Retro Game Hub — 10-in-1 arcade, card, and board game suite in a single web app."
+          }
         },
         {
           name: "todo-list",
@@ -569,7 +693,10 @@
           language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "utils", featured: false,
           stack: ["JavaScript", "HTML5", "GitHub Pages"],
-          description: { ru: "Простой список задач.", en: "Simple to-do list." }
+          description: {
+            ru: "Список дел (Todo List) — интерактивное веб-приложение для управления задачами на чистом HTML, CSS и JS.",
+            en: "Todo List — interactive task manager built with pure HTML, CSS, and JavaScript."
+          }
         },
         {
           name: "The-development-simulator",
@@ -577,8 +704,11 @@
           site: "https://zhr444.github.io/The-development-simulator/",
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "games", featured: false,
-          stack: ["HTML5", "JavaScript", "GitHub Pages"],
-          description: { ru: "Симулятор процесса разработки.", en: "A development process simulator." }
+          stack: ["HTML5", "3D Simulator", "GitHub Pages"],
+          description: {
+            ru: "IT Life Simulator 3D — 3D-симулятор жизни и карьеры IT-специалиста.",
+            en: "IT Life Simulator 3D — realistic 3D life and career simulator of an IT specialist."
+          }
         },
         {
           name: "website-project-github.io",
@@ -587,7 +717,10 @@
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "experiments", featured: false,
           stack: ["HTML5", "CSS3", "GitHub Pages"],
-          description: { ru: "Учебный веб-проект, опубликованный на GitHub Pages.", en: "A learning web project published on GitHub Pages." }
+          description: {
+            ru: "Учебный веб-проект, опубликованный на GitHub Pages.",
+            en: "A learning web project published on GitHub Pages."
+          }
         },
         {
           name: "StudyFlow",
@@ -596,7 +729,10 @@
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "apps", featured: false,
           stack: ["HTML5", "CSS3", "JavaScript"],
-          description: { ru: "Веб-приложение для управления учебными задачами и дедлайнами.", en: "Web app for managing study tasks and deadlines." }
+          description: {
+            ru: "Веб-приложение для управления учебными задачами и дедлайнами.",
+            en: "Web app for managing study tasks and deadlines."
+          }
         },
         {
           name: "CaptchaGenerator",
@@ -604,8 +740,11 @@
           site: null,
           language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "utils", featured: false,
-          stack: ["ASP.NET Core", "JavaScript", "Security"],
-          description: { ru: "Генератор капчи и токенов на ASP.NET Core.", en: "Captcha and token generator built on ASP.NET Core." }
+          stack: ["ASP.NET Core", "JavaScript", "Tokens"],
+          description: {
+            ru: "CaptchaGenerator — генератор капчи и токенов на ASP.NET Core.",
+            en: "CaptchaGenerator — captcha and token generator built on ASP.NET Core."
+          }
         },
         {
           name: "wi-fi_QR",
@@ -613,8 +752,11 @@
           site: null,
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "utils", featured: false,
-          stack: ["HTML5", "QR Code", "JavaScript"],
-          description: { ru: "Браузерный генератор QR-кодов для быстрого подключения к Wi-Fi.", en: "Browser-based QR code generator for quick Wi-Fi connection." }
+          stack: ["HTML5", "PNG / SVG", "QR Code"],
+          description: {
+            ru: "Wi-Fi QR Generator — генератор QR-кодов для быстрого подключения к Wi-Fi (экспорт PNG/SVG и печать без бэкенда).",
+            en: "Wi-Fi QR Generator — browser QR code generator for Wi-Fi with PNG/SVG export and print support."
+          }
         },
         {
           name: "Caesar",
@@ -623,7 +765,10 @@
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "utils", featured: false,
           stack: ["HTML5", "XOR / Base64", "Crypto"],
-          description: { ru: "Онлайн-шифровальщик текста (шифр Цезаря и XOR с base64).", en: "Online text cipher tool (Caesar cipher and XOR with base64)." }
+          description: {
+            ru: "Онлайн-шифровальщик текста (шифр Цезаря и XOR) прямо в браузере.",
+            en: "Online text cipher tool (Caesar cipher and XOR) right in the browser."
+          }
         },
         {
           name: "GameWikiApp",
@@ -632,25 +777,34 @@
           language: "C#", languageColor: "#178600", stars: 0,
           category: "apps", featured: false,
           stack: ["C#", ".NET", "Minecraft Wiki"],
-          description: { ru: "Игровое справочное приложение по Minecraft на C#.", en: "Minecraft game wiki application built with C#." }
+          description: {
+            ru: "Игровое справочное приложение по Minecraft на C#.",
+            en: "Minecraft game wiki application built with C#."
+          }
         },
         {
           name: "super_bear",
           url: "https://github.com/zhr444/super_bear",
           site: null,
-          language: "HTML", languageColor: "#e34c26", stars: 0,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "games", featured: false,
-          stack: ["HTML5", "Canvas 2D", "Game"],
-          description: { ru: "2D-платформер про медведя, собирающего мёд и убегающего от пчёл (Canvas 2D).", en: "2D platformer about a bear collecting honey and escaping bees (Canvas 2D)." }
+          stack: ["JavaScript", "Canvas 2D", "macOS 27 Glass"],
+          description: {
+            ru: "Супер Медведь — 2D-платформер в стиле macOS 27 Liquid Glass (3 уровня, 10 языков, скины, процедурная музыка и рекорды).",
+            en: "Super Bear — 2D browser platformer in macOS 27 Liquid Glass style (3 levels, 10 languages, skins, procedural audio)."
+          }
         },
         {
           name: "MORTAL-KOMBAT",
           url: "https://github.com/zhr444/MORTAL-KOMBAT",
           site: null,
-          language: "HTML", languageColor: "#e34c26", stars: 0,
+          language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "games", featured: false,
-          stack: ["HTML5", "Canvas 2D", "Fighting"],
-          description: { ru: "Браузерный аркадный файтинг в стиле классической Mortal Kombat.", en: "Browser arcade fighting game inspired by classic Mortal Kombat." }
+          stack: ["JavaScript", "Canvas 2D", "Fighting"],
+          description: {
+            ru: "MORTAL KOMBAT: Тень Турнира — браузерный аркадный файтинг на Canvas 2D (4 бойца, 3 арены, X-Ray, FATALITY и ИИ).",
+            en: "MORTAL KOMBAT: Shadow of the Tournament — Canvas 2D arcade fighter (4 fighters, 3 arenas, X-Ray, FATALITY, AI)."
+          }
         },
         {
           name: "Russian-Roulette",
@@ -659,7 +813,10 @@
           language: "JavaScript", languageColor: "#f1e05a", stars: 0,
           category: "games", featured: false,
           stack: ["JavaScript", "HTML5", "Mini-Game"],
-          description: { ru: "Браузерная игра «Русская рулетка» с 6-зарядным барабаном.", en: "Browser-based Russian Roulette game with a 6-chamber revolver." }
+          description: {
+            ru: "Русская Рулетка — классическая браузерная игра с 6-зарядным барабаном.",
+            en: "Russian Roulette — classic browser game with a 6-chamber revolver."
+          }
         },
         {
           name: "Casino",
@@ -667,8 +824,11 @@
           site: null,
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "games", featured: false,
-          stack: ["HTML5", "JavaScript", "Mini-Games"],
-          description: { ru: "Браузерная игра-казино «Путь» с цепочкой мини-игр.", en: "Browser-based casino game with a chain of mini-games." }
+          stack: ["HTML5", "macOS 27 Glass", "5 Mini-Games"],
+          description: {
+            ru: "Казино «Путь» — Grand Casino Path: браузерная игра в стиле macOS 27 Liquid Glass (10 домов и 5 мини-игр).",
+            en: "Grand Casino Path — browser casino game styled in macOS 27 Liquid Glass (10 houses and 5 mini-games)."
+          }
         },
         {
           name: "govno",
@@ -677,7 +837,10 @@
           language: "HTML", languageColor: "#e34c26", stars: 0,
           category: "experiments", featured: false,
           stack: ["HTML5", "Canvas 2D", "Physics"],
-          description: { ru: "Интерактивная браузерная симуляция вязкой жидкости на HTML5 Canvas.", en: "Interactive browser simulation of viscous fluid on HTML5 Canvas." }
+          description: {
+            ru: "Интерактивная браузерная симуляция вязкой жидкости на HTML5 Canvas.",
+            en: "Interactive browser simulation of viscous fluid on HTML5 Canvas."
+          }
         },
         {
           name: "MyGuiApp",
@@ -685,8 +848,11 @@
           site: null,
           language: "C#", languageColor: "#178600", stars: 0,
           category: "experiments", featured: false,
-          stack: ["C#", "WinForms", ".NET 10.0"],
-          description: { ru: "Десктопное GUI-приложение на C# WinForms (.NET 10.0).", en: "Desktop GUI application built with C# WinForms (.NET 10.0)." }
+          stack: ["C#", "WinForms", ".NET"],
+          description: {
+            ru: "Десктопное GUI-приложение на C# WinForms.",
+            en: "Desktop GUI application built with C# WinForms."
+          }
         },
         {
           name: "13",
@@ -695,14 +861,18 @@
           language: "C#", languageColor: "#178600", stars: 0,
           category: "experiments", featured: false,
           stack: ["C#", "WinForms", "Python"],
-          description: { ru: "Учебное десктопное приложение на C# WinForms (.NET 8.0).", en: "Learning desktop application built with C# WinForms (.NET 8.0)." }
+          description: {
+            ru: "Учебное десктопное приложение на C# WinForms + Python.",
+            en: "Learning desktop application built with C# WinForms + Python."
+          }
         }
       ],
 
       contacts: [
-        { name: "GitHub",    url: "https://github.com/zhr444",    icon: "fa-brands fa-github",  color: "indigo-400" },
-        { name: "ВКонтакте", url: "https://vk.ru/zhr_blog",       icon: "fa-brands fa-vk",      color: "sky-400" },
-        { name: "YouTube",   url: "https://youtube.com/@zhr-444", icon: "fa-brands fa-youtube", color: "rose-400" }
+        { name: "GitHub",    url: "https://github.com/zhr444",    icon: "fa-brands fa-github",     color: "indigo-400" },
+        { name: "GitVerse",  url: "https://gitverse.ru/zhr444",   icon: "fa-solid fa-code-branch", color: "emerald-400" },
+        { name: "ВКонтакте", url: "https://vk.ru/zhr_blog",       icon: "fa-brands fa-vk",         color: "sky-400" },
+        { name: "YouTube",   url: "https://youtube.com/@zhr-444", icon: "fa-brands fa-youtube",    color: "rose-400" }
       ],
 
       about: [
@@ -750,27 +920,27 @@
           icon: "fa-solid fa-gamepad",
           color: "text-purple-400 bg-purple-500/15 border-purple-400/25",
           title: {
-            ru: "Игры и эксперименты", en: "Games & Experiments", es: "Juegos y Experimentos", fr: "Jeux et Expériences",
-            "zh-CN": "游戏与实验", "zh-TW": "遊戲與實驗", kk: "Ойындар мен эксперименттер", by: "Гульні і эксперыменты", uk: "Ігри та експерименти", uz: "O'yinlar va tajribalar"
+            ru: "Игры и 3D-эксперименты", en: "Games & 3D Experiments", es: "Juegos y Experimentos 3D", fr: "Jeux et Expériences 3D",
+            "zh-CN": "游戏与 3D 实验", "zh-TW": "遊戲與 3D 實驗", kk: "Ойындар мен 3D-тәжірибелер", by: "Гульні і 3D-эксперыменты", uk: "Ігри та 3D-експерименти", uz: "O'yinlar va 3D tajribalar"
           },
           text: {
-            ru: "2D-платформеры, аркадные файтинги, мини-игры и визуальные симуляции на HTML5 Canvas.",
-            en: "2D platformers, arcade fighting games, mini-games, and visual simulations on HTML5 Canvas.",
-            es: "Plataformas 2D, juegos arcade de lucha, minijuegos y simulaciones visuales en HTML5 Canvas.",
-            fr: "Jeux de plateforme 2D, combats arcade, mini-jeux et simulations sur HTML5 Canvas.",
-            "zh-CN": "基于 HTML5 Canvas 的 2D 平台游戏、街机格斗、小游戏与物理可视化模拟。",
-            "zh-TW": "基於 HTML5 Canvas 的 2D 平台遊戲、街機格鬥、小遊戲與物理視覺化模擬。",
-            kk: "HTML5 Canvas негізіндегі 2D-платформерлер, аркадалық ойындар және симуляциялар.",
-            by: "2D-платформеры, аркадныя файтынгі, міні-гульні і візуальныя сімуляцыі на HTML5 Canvas.",
-            uk: "2D-платформери, аркадні файтинги, мініігри та візуальні симуляції на HTML5 Canvas.",
-            uz: "HTML5 Canvas asosidagi 2D-platformerlar, arkada janglari, mini-o'yinlar va simulyatsiyalar."
+            ru: "3D-миры на Three.js, 2D-платформеры, аркадные файтинги, мини-игры и визуальные симуляции на HTML5 Canvas.",
+            en: "3D worlds with Three.js, 2D platformers, arcade fighting games, mini-games, and HTML5 Canvas simulations.",
+            es: "Mundos 3D con Three.js, plataformas 2D, juegos arcade de lucha, minijuegos y simulaciones en Canvas.",
+            fr: "Mondes 3D avec Three.js, plateformes 2D, combats arcade, mini-jeux et simulations Canvas.",
+            "zh-CN": "基于 Three.js 的 3D 世界、HTML5 Canvas 2D 平台游戏、街机格斗与物理可视化模拟。",
+            "zh-TW": "基於 Three.js 的 3D 世界、HTML5 Canvas 2D 平台遊戲、街機格鬥與物理視覺化模擬。",
+            kk: "Three.js 3D-әлемдері, HTML5 Canvas 2D-платформерлері, аркадалық ойындар және симуляциялар.",
+            by: "3D-светы на Three.js, 2D-платформеры, аркадныя файтынгі і сімуляцыі на HTML5 Canvas.",
+            uk: "3D-світи на Three.js, 2D-платформери, аркадні файтинги та симуляції на HTML5 Canvas.",
+            uz: "Three.js 3D olamlari, HTML5 Canvas 2D-platformerlari, arkada janglari va simulyatsiyalar."
           }
         }
       ],
 
       techStack: [
-        "JavaScript (ES6+)", "HTML5 & CSS3", "Tailwind CSS", "Canvas 2D",
-        "C#", "ASP.NET Core", "WinForms (.NET)", "PostgreSQL", "Git & GitHub Pages"
+        "JavaScript (ES6+)", "HTML5 & CSS3", "Tailwind CSS", "Three.js", "Canvas 2D",
+        "C#", "ASP.NET Core", "WinForms (.NET)", "PostgreSQL", "GitHub Pages & GitVerse"
       ]
     };
 
@@ -785,170 +955,180 @@
         hero_status: "Открыт к проектам", hero_greeting: "Привет, я",
         hero_subtitle: "Создаю веб-приложения, интерактивные инструменты, браузерные игры и десктопные утилиты на JavaScript, HTML/CSS и C#.",
         hero_cta_projects: "Смотреть проекты",
-        stat_projects: "Проектов", stat_demos: "Живых демо", stat_stars: "Звёзд", stat_langs: "Языков",
-        projects_title: "Проекты", projects_subtitle: "Все публичные разработки и эксперименты из моего GitHub.",
+        stat_projects: "Проектов", stat_demos: "Сайтов (Pages)", stat_stars: "Звёзд", stat_langs: "Языков",
+        projects_title: "Проекты", projects_subtitle: "Нажми «Открыть сайт», чтобы запустить проект прямо в браузере без перехода на GitHub.",
         filter_all_langs: "Все", cat_all: "Все категории", cat_apps: "Веб-приложения и CRM", cat_utils: "Утилиты", cat_games: "Игры", cat_experiments: "Эксперименты",
+        filter_live_only: "Только с сайтом",
         search_placeholder: "Поиск по названию или стеку...",
-        sort_featured: "Сначала избранные", sort_demo: "Сначала с демо", sort_stars: "По звёздам", sort_name: "По алфавиту (A–Z)",
-        btn_code: "Код", btn_demo: "Демо", btn_details: "Подробнее", badge_featured: "Избранное",
+        sort_featured: "Сначала избранные", sort_demo: "Сначала с сайтом", sort_stars: "По звёздам", sort_name: "По алфавиту (A–Z)",
+        btn_code: "Код", btn_demo: "Открыть сайт", btn_details: "Подробнее", badge_featured: "Избранное",
         show_all: "Показать все", show_less: "Свернуть до 9",
         about_title: "О себе", about_subtitle: "Направления, технологии и подход к разработке.", stack_title: "Используемый стек",
         contact_title: "Контакты", contact_subtitle: "Связаться со мной и посмотреть другие площадки можно здесь.",
-        footer_rights: "Все проекты открыты на GitHub.", shown_label: "Показано проектов:", empty_label: "Проекты по заданному фильтру не найдены.",
-        sync_live: "Синхронизировано с GitHub", sync_local: "Локальный каталог", copied_toast: "Ссылка скопирована:", updated_label: "Обновлён:"
+        footer_rights: "Все проекты открыты на GitHub и GitVerse.", shown_label: "Показано проектов:", empty_label: "Проекты по заданному фильтру не найдены.",
+        sync_live: "Синхронизировано с GitHub Pages", sync_local: "Локальный каталог", copied_toast: "Ссылка скопирована:", updated_label: "Обновлён:"
       },
       en: {
         nav_projects: "Projects", nav_about: "About", nav_contact: "Contact",
         hero_status: "Open to projects", hero_greeting: "Hi, I'm",
         hero_subtitle: "Building web apps, interactive tools, browser games, and desktop utilities with JavaScript, HTML/CSS, and C#.",
         hero_cta_projects: "View Projects",
-        stat_projects: "Projects", stat_demos: "Live Demos", stat_stars: "Stars", stat_langs: "Languages",
-        projects_title: "Projects", projects_subtitle: "All public repositories and experiments from my GitHub.",
+        stat_projects: "Projects", stat_demos: "Live Sites", stat_stars: "Stars", stat_langs: "Languages",
+        projects_title: "Projects", projects_subtitle: "Click «Open Site» to launch a project directly on GitHub Pages without opening GitHub.",
         filter_all_langs: "All", cat_all: "All categories", cat_apps: "Web Apps & CRM", cat_utils: "Utilities", cat_games: "Games", cat_experiments: "Experiments",
+        filter_live_only: "Live sites only",
         search_placeholder: "Search by name or stack...",
-        sort_featured: "Featured first", sort_demo: "Live demo first", sort_stars: "Most stars", sort_name: "Alphabetical (A–Z)",
-        btn_code: "Code", btn_demo: "Demo", btn_details: "Details", badge_featured: "Featured",
+        sort_featured: "Featured first", sort_demo: "Live sites first", sort_stars: "Most stars", sort_name: "Alphabetical (A–Z)",
+        btn_code: "Code", btn_demo: "Open Site", btn_details: "Details", badge_featured: "Featured",
         show_all: "Show all", show_less: "Show top 9",
         about_title: "About", about_subtitle: "Focus areas, tech stack, and engineering approach.", stack_title: "Tech Stack",
         contact_title: "Contact", contact_subtitle: "Reach out or check out my other channels here.",
-        footer_rights: "All projects are open source on GitHub.", shown_label: "Projects shown:", empty_label: "No projects match your filter.",
-        sync_live: "Synced with GitHub", sync_local: "Local catalog", copied_toast: "Link copied:", updated_label: "Updated:"
+        footer_rights: "All projects are open source on GitHub & GitVerse.", shown_label: "Projects shown:", empty_label: "No projects match your filter.",
+        sync_live: "Synced with GitHub Pages", sync_local: "Local catalog", copied_toast: "Link copied:", updated_label: "Updated:"
       },
       es: {
         nav_projects: "Proyectos", nav_about: "Sobre mí", nav_contact: "Contacto",
         hero_status: "Disponible para proyectos", hero_greeting: "Hola, soy",
         hero_subtitle: "Desarrollo aplicaciones web, herramientas interactivas, juegos de navegador y utilidades con JavaScript, HTML/CSS y C#.",
         hero_cta_projects: "Ver proyectos",
-        stat_projects: "Proyectos", stat_demos: "Demos en vivo", stat_stars: "Estrellas", stat_langs: "Lenguajes",
-        projects_title: "Proyectos", projects_subtitle: "Todos los repositorios públicos y experimentos en mi GitHub.",
+        stat_projects: "Proyectos", stat_demos: "Sitios activos", stat_stars: "Estrellas", stat_langs: "Lenguajes",
+        projects_title: "Proyectos", projects_subtitle: "Pulsa «Abrir sitio» para lanzar el proyecto directamente en GitHub Pages.",
         filter_all_langs: "Todos", cat_all: "Todas las categorías", cat_apps: "Apps Web y CRM", cat_utils: "Utilidades", cat_games: "Juegos", cat_experiments: "Experimentos",
+        filter_live_only: "Solo con sitio",
         search_placeholder: "Buscar por nombre o stack...",
-        sort_featured: "Destacados primero", sort_demo: "Con demo primero", sort_stars: "Más estrellas", sort_name: "Alfabético (A–Z)",
-        btn_code: "Código", btn_demo: "Demo", btn_details: "Detalles", badge_featured: "Destacado",
+        sort_featured: "Destacados primero", sort_demo: "Con sitio primero", sort_stars: "Más estrellas", sort_name: "Alfabético (A–Z)",
+        btn_code: "Código", btn_demo: "Abrir sitio", btn_details: "Detalles", badge_featured: "Destacado",
         show_all: "Mostrar todos", show_less: "Mostrar 9",
         about_title: "Sobre mí", about_subtitle: "Áreas de enfoque, tecnologías y metodología.", stack_title: "Stack tecnológico",
         contact_title: "Contacto", contact_subtitle: "Puedes contactarme o seguir mis canales aquí.",
-        footer_rights: "Todos los proyectos son abiertos en GitHub.", shown_label: "Proyectos mostrados:", empty_label: "No se encontraron proyectos.",
-        sync_live: "Sincronizado con GitHub", sync_local: "Catálogo local", copied_toast: "Enlace copiado:", updated_label: "Actualizado:"
+        footer_rights: "Todos los proyectos son abiertos en GitHub y GitVerse.", shown_label: "Proyectos mostrados:", empty_label: "No se encontraron proyectos.",
+        sync_live: "Sincronizado con GitHub Pages", sync_local: "Catálogo local", copied_toast: "Enlace copiado:", updated_label: "Actualizado:"
       },
       fr: {
         nav_projects: "Projets", nav_about: "À propos", nav_contact: "Contact",
         hero_status: "Ouvert aux projets", hero_greeting: "Salut, je suis",
         hero_subtitle: "Je crée des applications web, outils interactifs, jeux navigateur et utilitaires en JavaScript, HTML/CSS et C#.",
         hero_cta_projects: "Voir les projets",
-        stat_projects: "Projets", stat_demos: "Démos live", stat_stars: "Étoiles", stat_langs: "Langages",
-        projects_title: "Projets", projects_subtitle: "Tous mes dépôts publics et expériences sur GitHub.",
+        stat_projects: "Projets", stat_demos: "Sites en ligne", stat_stars: "Étoiles", stat_langs: "Langages",
+        projects_title: "Projets", projects_subtitle: "Cliquez sur «Ouvrir le site» pour lancer directement sur GitHub Pages.",
         filter_all_langs: "Tous", cat_all: "Toutes catégories", cat_apps: "Apps Web & CRM", cat_utils: "Utilitaires", cat_games: "Jeux", cat_experiments: "Expériences",
+        filter_live_only: "Avec site uniquement",
         search_placeholder: "Rechercher par nom ou stack...",
-        sort_featured: "Mis en avant", sort_demo: "Démos d'abord", sort_stars: "Plus d'étoiles", sort_name: "Alphabétique (A–Z)",
-        btn_code: "Code", btn_demo: "Démo", btn_details: "Détails", badge_featured: "Vedette",
+        sort_featured: "Mis en avant", sort_demo: "Sites en ligne d'abord", sort_stars: "Plus d'étoiles", sort_name: "Alphabétique (A–Z)",
+        btn_code: "Code", btn_demo: "Ouvrir le site", btn_details: "Détails", badge_featured: "Vedette",
         show_all: "Tout afficher", show_less: "Réduire à 9",
         about_title: "À propos", about_subtitle: "Domaines, technologies et approche.", stack_title: "Stack technique",
         contact_title: "Contact", contact_subtitle: "Retrouvez-moi et contactez-moi ici.",
-        footer_rights: "Tous les projets sont open source sur GitHub.", shown_label: "Projets affichés :", empty_label: "Aucun projet trouvé.",
-        sync_live: "Synchronisé avec GitHub", sync_local: "Catalogue local", copied_toast: "Lien copié :", updated_label: "Mis à jour :"
+        footer_rights: "Tous les projets sont open source sur GitHub et GitVerse.", shown_label: "Projets affichés :", empty_label: "Aucun projet trouvé.",
+        sync_live: "Synchronisé avec GitHub Pages", sync_local: "Catalogue local", copied_toast: "Lien copié :", updated_label: "Mis à jour :"
       },
       "zh-CN": {
         nav_projects: "项目", nav_about: "关于我", nav_contact: "联系",
         hero_status: "开放合作", hero_greeting: "你好，我是",
         hero_subtitle: "使用 JavaScript、HTML/CSS 与 C# 构建 Web 应用、交互工具、浏览器游戏及桌面程序。",
         hero_cta_projects: "查看项目",
-        stat_projects: "项目数", stat_demos: "在线演示", stat_stars: "星标", stat_langs: "语言",
-        projects_title: "项目", projects_subtitle: "来自我 GitHub 的所有公开项目与实验。",
+        stat_projects: "项目数", stat_demos: "在线站点", stat_stars: "星标", stat_langs: "语言",
+        projects_title: "项目", projects_subtitle: "点击「打开网站」即可直接在 GitHub Pages 中体验项目。",
         filter_all_langs: "全部", cat_all: "全部分类", cat_apps: "Web 应用与 CRM", cat_utils: "实用工具", cat_games: "游戏", cat_experiments: "实验项目",
+        filter_live_only: "仅看在线网站",
         search_placeholder: "按名称或技术栈搜索...",
-        sort_featured: "精选优先", sort_demo: "有演示优先", sort_stars: "按星标数", sort_name: "按字母 (A–Z)",
-        btn_code: "源码", btn_demo: "演示", btn_details: "详情", badge_featured: "精选",
+        sort_featured: "精选优先", sort_demo: "在线网站优先", sort_stars: "按星标数", sort_name: "按字母 (A–Z)",
+        btn_code: "源码", btn_demo: "打开网站", btn_details: "详情", badge_featured: "精选",
         show_all: "显示全部", show_less: "收起至 9 个",
         about_title: "关于我", about_subtitle: "开发方向、技术栈与工程理念。", stack_title: "技术栈",
         contact_title: "联系方式", contact_subtitle: "欢迎通过以下渠道联系或关注我。",
-        footer_rights: "所有项目均已在 GitHub 开源。", shown_label: "已显示项目：", empty_label: "未找到匹配的项目。",
-        sync_live: "已与 GitHub 同步", sync_local: "本地目录", copied_toast: "已复制链接：", updated_label: "更新于："
+        footer_rights: "所有项目均已在 GitHub 与 GitVerse 开源。", shown_label: "已显示项目：", empty_label: "未找到匹配的项目。",
+        sync_live: "已与 GitHub Pages 同步", sync_local: "本地目录", copied_toast: "已复制链接：", updated_label: "更新于："
       },
       "zh-TW": {
         nav_projects: "專案", nav_about: "關於我", nav_contact: "聯絡",
         hero_status: "開放合作", hero_greeting: "你好，我是",
         hero_subtitle: "使用 JavaScript、HTML/CSS 與 C# 打造網頁應用、互動工具、瀏覽器遊戲與桌面程式。",
         hero_cta_projects: "查看專案",
-        stat_projects: "專案數", stat_demos: "線上展示", stat_stars: "星標", stat_langs: "語言",
-        projects_title: "專案", projects_subtitle: "來自我 GitHub 的所有公開專案與實驗。",
+        stat_projects: "專案數", stat_demos: "線上網站", stat_stars: "星標", stat_langs: "語言",
+        projects_title: "專案", projects_subtitle: "點擊「開啟網站」即可直接在 GitHub Pages 中體驗專案。",
         filter_all_langs: "全部", cat_all: "全部分類", cat_apps: "網頁應用與 CRM", cat_utils: "實用工具", cat_games: "遊戲", cat_experiments: "實驗專案",
+        filter_live_only: "僅看線上網站",
         search_placeholder: "依名稱或技術搜尋...",
-        sort_featured: "精選優先", sort_demo: "線上展示優先", sort_stars: "依星標數", sort_name: "依字母 (A–Z)",
-        btn_code: "原始碼", btn_demo: "展示", btn_details: "詳情", badge_featured: "精選",
+        sort_featured: "精選優先", sort_demo: "線上網站優先", sort_stars: "依星標數", sort_name: "依字母 (A–Z)",
+        btn_code: "原始碼", btn_demo: "開啟網站", btn_details: "詳情", badge_featured: "精選",
         show_all: "顯示全部", show_less: "收合至 9 個",
         about_title: "關於我", about_subtitle: "開發方向、技術棧與工程理念。", stack_title: "技術棧",
         contact_title: "聯絡方式", contact_subtitle: "歡迎透過以下管道聯繫或關注我。",
-        footer_rights: "所有專案均已在 GitHub 開源。", shown_label: "已顯示專案：", empty_label: "找不到符合的專案。",
-        sync_live: "已與 GitHub 同步", sync_local: "本地目錄", copied_toast: "已複製連結：", updated_label: "更新於："
+        footer_rights: "所有專案均已在 GitHub 與 GitVerse 開源。", shown_label: "已顯示專案：", empty_label: "找不到符合的專案。",
+        sync_live: "已與 GitHub Pages 同步", sync_local: "本地目錄", copied_toast: "已複製連結：", updated_label: "更新於："
       },
       kk: {
         nav_projects: "Жобалар", nav_about: "Өзім туралы", nav_contact: "Байланыс",
         hero_status: "Жобаларға ашықпын", hero_greeting: "Сәлем, мен",
         hero_subtitle: "JavaScript, HTML/CSS және C# тілдерінде веб-қосымшалар, құралдар, ойындар мен бағдарламалар жасаймын.",
         hero_cta_projects: "Жобаларды көру",
-        stat_projects: "Жобалар", stat_demos: "Тікелей демо", stat_stars: "Жұлдыздар", stat_langs: "Тілдер",
-        projects_title: "Жобалар", projects_subtitle: "Менің GitHub-тағы барлық ашық жобаларым мен тәжірибелерім.",
+        stat_projects: "Жобалар", stat_demos: "Сайттар (Pages)", stat_stars: "Жұлдыздар", stat_langs: "Тілдер",
+        projects_title: "Жобалар", projects_subtitle: "GitHub-қа өтпей-ақ жобаны іске қосу үшін «Сайтты ашу» батырмасын басыңыз.",
         filter_all_langs: "Барлығы", cat_all: "Барлық санаттар", cat_apps: "Веб-қосымшалар және CRM", cat_utils: "Құралдар", cat_games: "Ойындар", cat_experiments: "Эксперименттер",
+        filter_live_only: "Тек сайты барлар",
         search_placeholder: "Атауы немесе стек бойынша іздеу...",
-        sort_featured: "Алдымен таңдаулылар", sort_demo: "Алдымен демомен", sort_stars: "Жұлдыздар бойынша", sort_name: "Әліпби бойынша (A–Z)",
-        btn_code: "Код", btn_demo: "Демо", btn_details: "Толығырақ", badge_featured: "Таңдаулы",
+        sort_featured: "Алдымен таңдаулылар", sort_demo: "Алдымен сайты барлар", sort_stars: "Жұлдыздар бойынша", sort_name: "Әліпби бойынша (A–Z)",
+        btn_code: "Код", btn_demo: "Сайтты ашу", btn_details: "Толығырақ", badge_featured: "Таңдаулы",
         show_all: "Барлығын көрсету", show_less: "9-ға дейін жинау",
         about_title: "Өзім туралы", about_subtitle: "Бағыттар, технологиялар және әзірлеу тәсілі.", stack_title: "Қолданылатын стек",
         contact_title: "Байланыс", contact_subtitle: "Менімен байланысу және басқа арналарды көру.",
-        footer_rights: "Барлық жобалар GitHub-та ашық.", shown_label: "Көрсетілген жобалар:", empty_label: "Сүзгі бойынша жоба табылмады.",
-        sync_live: "GitHub-пен синхрондалды", sync_local: "Жергілікті каталог", copied_toast: "Сілтеме көшірілді:", updated_label: "Жаңартылған:"
+        footer_rights: "Барлық жобалар GitHub және GitVerse-те ашық.", shown_label: "Көрсетілген жобалар:", empty_label: "Сүзгі бойынша жоба табылмады.",
+        sync_live: "GitHub Pages-пен синхрондалды", sync_local: "Жергілікті каталог", copied_toast: "Сілтеме көшірілді:", updated_label: "Жаңартылған:"
       },
       by: {
         nav_projects: "Праекты", nav_about: "Пра сябе", nav_contact: "Кантакты",
         hero_status: "Адкрыты да праектаў", hero_greeting: "Прывітанне, я",
         hero_subtitle: "Ствараю вэб-праграмы, інтэрактыўныя інструменты, браўзерныя гульні і ўтыліты на JavaScript, HTML/CSS і C#.",
         hero_cta_projects: "Глядзець праекты",
-        stat_projects: "Праектаў", stat_demos: "Жывых дэма", stat_stars: "Зорак", stat_langs: "Моў",
-        projects_title: "Праекты", projects_subtitle: "Усе публічныя распрацоўкі і эксперыменты з майго GitHub.",
+        stat_projects: "Праектаў", stat_demos: "Сайтаў (Pages)", stat_stars: "Зорак", stat_langs: "Моў",
+        projects_title: "Праекты", projects_subtitle: "Націсні «Адкрыць сайт», каб запусціць праект адразу ў браўзеры.",
         filter_all_langs: "Усе", cat_all: "Усе катэгорыі", cat_apps: "Вэб-праграмы і CRM", cat_utils: "Утыліты", cat_games: "Гульні", cat_experiments: "Эксперыменты",
+        filter_live_only: "Толькі з сайтам",
         search_placeholder: "Пошук па назве або стэку...",
-        sort_featured: "Спачатку выбраныя", sort_demo: "Спачатку з дэма", sort_stars: "Па зорках", sort_name: "Па алфавіце (A–Z)",
-        btn_code: "Код", btn_demo: "Дэма", btn_details: "Падрабязней", badge_featured: "Выбранае",
+        sort_featured: "Спачатку выбраныя", sort_demo: "Спачатку з сайтам", sort_stars: "Па зорках", sort_name: "Па алфавіце (A–Z)",
+        btn_code: "Код", btn_demo: "Адкрыць сайт", btn_details: "Падрабязней", badge_featured: "Выбранае",
         show_all: "Паказаць усе", show_less: "Згарнуць да 9",
         about_title: "Пра сябе", about_subtitle: "Напрамкі, тэхналогіі і падыход да распрацоўкі.", stack_title: "Выкарыстаны стэк",
         contact_title: "Кантакты", contact_subtitle: "Звязацца са мной і паглядзець іншыя пляцоўкі можна тут.",
-        footer_rights: "Усе праекты адкрыты на GitHub.", shown_label: "Паказана праектаў:", empty_label: "Праекты па фільтры не знойдзены.",
-        sync_live: "Сінхранізавана з GitHub", sync_local: "Лакальны каталог", copied_toast: "Спасылка скапіявана:", updated_label: "Абноўлены:"
+        footer_rights: "Усе праекты адкрыты на GitHub і GitVerse.", shown_label: "Паказана праектаў:", empty_label: "Праекты па фільтры не знойдзены.",
+        sync_live: "Сінхранізавана з GitHub Pages", sync_local: "Лакальны каталог", copied_toast: "Спасылка скапіявана:", updated_label: "Абноўлены:"
       },
       uk: {
         nav_projects: "Проєкти", nav_about: "Про себе", nav_contact: "Контакти",
         hero_status: "Відкритий до проєктів", hero_greeting: "Привіт, я",
         hero_subtitle: "Створюю вебзастосунки, інтерактивні інструменти, браузерні ігри та утиліти на JavaScript, HTML/CSS і C#.",
         hero_cta_projects: "Дивитись проєкти",
-        stat_projects: "Проєктів", stat_demos: "Живих демо", stat_stars: "Зірок", stat_langs: "Мов",
-        projects_title: "Проєкти", projects_subtitle: "Усі публічні розробки та експерименти з мого GitHub.",
+        stat_projects: "Проєктів", stat_demos: "Сайтів (Pages)", stat_stars: "Зірок", stat_langs: "Мов",
+        projects_title: "Проєкти", projects_subtitle: "Натисни «Відкрити сайт», щоб запустити проєкт одразу в браузері.",
         filter_all_langs: "Усі", cat_all: "Усі категорії", cat_apps: "Вебзастосунки та CRM", cat_utils: "Утиліти", cat_games: "Ігри", cat_experiments: "Експерименти",
+        filter_live_only: "Лише з сайтом",
         search_placeholder: "Пошук за назвою або стеком...",
-        sort_featured: "Спочатку обрані", sort_demo: "Спочатку з демо", sort_stars: "За зірками", sort_name: "За алфавітом (A–Z)",
-        btn_code: "Код", btn_demo: "Демо", btn_details: "Детальніше", badge_featured: "Обране",
+        sort_featured: "Спочатку обрані", sort_demo: "Спочатку з сайтом", sort_stars: "За зірками", sort_name: "За алфавітом (A–Z)",
+        btn_code: "Код", btn_demo: "Відкрити сайт", btn_details: "Детальніше", badge_featured: "Обране",
         show_all: "Показати всі", show_less: "Згорнути до 9",
         about_title: "Про себе", about_subtitle: "Напрямки, технології та підхід до розробки.", stack_title: "Використаний стек",
         contact_title: "Контакти", contact_subtitle: "Зв'язатися зі мною та переглянути інші майданчики можна тут.",
-        footer_rights: "Усі проєкти відкриті на GitHub.", shown_label: "Показано проєктів:", empty_label: "Проєкти за фільтром не знайдені.",
-        sync_live: "Синхронізовано з GitHub", sync_local: "Локальний каталог", copied_toast: "Посилання скопійовано:", updated_label: "Оновлено:"
+        footer_rights: "Усі проєкти відкриті на GitHub та GitVerse.", shown_label: "Показано проєктів:", empty_label: "Проєкти за фільтром не знайдені.",
+        sync_live: "Синхронізовано з GitHub Pages", sync_local: "Локальний каталог", copied_toast: "Посилання скопійовано:", updated_label: "Оновлено:"
       },
       uz: {
         nav_projects: "Loyihalar", nav_about: "Men haqimda", nav_contact: "Aloqa",
         hero_status: "Loyihalar uchun ochiqman", hero_greeting: "Salom, men",
         hero_subtitle: "JavaScript, HTML/CSS va C# da veb-ilovalar, interaktiv vositalar, brauzer o'yinlari va dasturlar yarataman.",
         hero_cta_projects: "Loyihalarni ko'rish",
-        stat_projects: "Loyihalar", stat_demos: "Jonli demo", stat_stars: "Yulduzlar", stat_langs: "Tillar",
-        projects_title: "Loyihalar", projects_subtitle: "GitHub profilimdagi barcha ochiq loyihalar va tajribalar.",
+        stat_projects: "Loyihalar", stat_demos: "Saytlar (Pages)", stat_stars: "Yulduzlar", stat_langs: "Tillar",
+        projects_title: "Loyihalar", projects_subtitle: "GitHub'ga kirmasdan loyihani ochish uchun «Saytni ochish» tugmasini bosing.",
         filter_all_langs: "Barchasi", cat_all: "Barcha toifalar", cat_apps: "Veb-ilovalar va CRM", cat_utils: "Vositalar", cat_games: "O'yinlar", cat_experiments: "Tajribalar",
+        filter_live_only: "Faqat sayti borlar",
         search_placeholder: "Nomi yoki stek bo'yicha qidirish...",
-        sort_featured: "Avval saralanganlar", sort_demo: "Avval demoli", sort_stars: "Yulduzlar bo'yicha", sort_name: "Alifbo bo'yicha (A–Z)",
-        btn_code: "Kod", btn_demo: "Demo", btn_details: "Batafsil", badge_featured: "Saralangan",
+        sort_featured: "Avval saralanganlar", sort_demo: "Avval sayti borlar", sort_stars: "Yulduzlar bo'yicha", sort_name: "Alifbo bo'yicha (A–Z)",
+        btn_code: "Kod", btn_demo: "Saytni ochish", btn_details: "Batafsil", badge_featured: "Saralangan",
         show_all: "Barchasini ko'rsatish", show_less: "9 tagacha yig'ish",
         about_title: "Men haqimda", about_subtitle: "Yo'nalishlar, texnologiyalar va yondashuv.", stack_title: "Texnologiyalar steki",
         contact_title: "Aloqa", contact_subtitle: "Men bilan bog'lanish va boshqa sahifalarimni ko'rish.",
-        footer_rights: "Barcha loyihalar GitHub'da ochiq.", shown_label: "Ko'rsatilgan loyihalar:", empty_label: "Filtr bo'yicha loyiha topilmadi.",
-        sync_live: "GitHub bilan sinxronlandi", sync_local: "Mahalliy katalog", copied_toast: "Havola nusxalandi:", updated_label: "Yangilangan:"
+        footer_rights: "Barcha loyihalar GitHub va GitVerse'da ochiq.", shown_label: "Ko'rsatilgan loyihalar:", empty_label: "Filtr bo'yicha loyiha topilmadi.",
+        sync_live: "GitHub Pages bilan sinxronlandi", sync_local: "Mahalliy katalog", copied_toast: "Havola nusxalandi:", updated_label: "Yangilangan:"
       }
     };
 
@@ -956,7 +1136,8 @@
     let currentTheme = "dark";
     let currentLangFilter = "all";
     let currentCatFilter = "all";
-    let currentSort = "featured";
+    let onlyLiveSites = false;
+    let currentSort = "demo";
     let searchQuery = "";
     let showAllProjects = false;
     let allProjects = DATA.projects.map((p) => ({ ...p }));
@@ -1113,7 +1294,7 @@
       const dict = I18N[currentLang] || I18N.en;
       const items = [
         { label: dict.stat_projects, value: allProjects.length, icon: "fa-solid fa-folder-open text-indigo-400" },
-        { label: dict.stat_demos, value: allProjects.filter((p) => Boolean(p.site)).length, icon: "fa-solid fa-globe text-sky-400" },
+        { label: dict.stat_demos, value: allProjects.filter((p) => Boolean(p.site)).length, icon: "fa-solid fa-globe text-emerald-400" },
         { label: dict.stat_stars, value: allProjects.reduce((a, p) => a + (p.stars || 0), 0), icon: "fa-solid fa-star text-amber-400" },
         { label: dict.stat_langs, value: new Set(allProjects.map((p) => p.language).filter(Boolean)).size, icon: "fa-solid fa-code text-purple-400" }
       ];
@@ -1134,15 +1315,16 @@
       const list = allProjects.filter((p) => {
         const matchLang = currentLangFilter === "all" || p.language === currentLangFilter;
         const matchCat = currentCatFilter === "all" || p.category === currentCatFilter;
+        const matchLive = !onlyLiveSites || Boolean(p.site);
         const stackText = (p.stack || []).join(" ").toLowerCase();
         const desc = getLocalizedText(p.description, "").toLowerCase();
         const matchSearch = !q || p.name.toLowerCase().includes(q) || desc.includes(q) || stackText.includes(q);
-        return matchLang && matchCat && matchSearch;
+        return matchLang && matchCat && matchLive && matchSearch;
       });
 
       list.sort((a, b) => {
-        if (currentSort === "featured") return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars - a.stars);
-        if (currentSort === "demo") return (b.site ? 1 : 0) - (a.site ? 1 : 0) || (b.stars - a.stars);
+        if (currentSort === "demo") return (b.site ? 1 : 0) - (a.site ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars - a.stars);
+        if (currentSort === "featured") return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.site ? 1 : 0) - (a.site ? 1 : 0) || (b.stars - a.stars);
         if (currentSort === "stars") return (b.stars - a.stars) || a.name.localeCompare(b.name);
         return a.name.localeCompare(b.name);
       });
@@ -1158,7 +1340,7 @@
 
       const dict = I18N[currentLang] || I18N.en;
       const filtered = getFilteredAndSortedProjects();
-      const isDefaultUnfiltered = currentLangFilter === "all" && currentCatFilter === "all" && !searchQuery.trim();
+      const isDefaultUnfiltered = currentLangFilter === "all" && currentCatFilter === "all" && !onlyLiveSites && !searchQuery.trim();
       const visibleList = (isDefaultUnfiltered && !showAllProjects && filtered.length > 9)
         ? filtered.slice(0, 9)
         : filtered;
@@ -1188,12 +1370,22 @@
              </span>`
           : "";
 
+        const titleHtml = p.site
+          ? `<a href="${p.site}" target="_blank" rel="noopener noreferrer" class="font-bold text-base text-white hover:text-indigo-400 transition-colors tracking-tight break-words inline-flex items-center gap-1.5">
+               <span>${p.name}</span>
+               <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-emerald-400"></i>
+             </a>`
+          : `<h3 class="font-bold text-base text-white tracking-tight break-words">${p.name}</h3>`;
+
         const demoBtn = p.site
-          ? `<a href="${p.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-400/30 transition-colors">
-               <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+          ? `<a href="${p.site}" target="_blank" rel="noopener noreferrer" class="site-open-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white shadow-md shadow-indigo-600/25 transition-all">
+               <i class="fa-solid fa-globe text-[11px]"></i>
                <span>${dict.btn_demo}</span>
              </a>`
           : "";
+
+        const codeIcon = p.source === "GitVerse" ? "fa-solid fa-code-branch text-emerald-400" : "fa-brands fa-github";
+        const codeTitle = p.source === "GitVerse" ? "GitVerse" : "GitHub";
 
         const stackTags = (p.stack || []).slice(0, 3).map((tag) =>
           `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/5 border border-white/10 text-slate-300">${tag}</span>`
@@ -1204,7 +1396,7 @@
             <div>
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex flex-wrap items-center gap-2 min-w-0">
-                  <h3 class="font-bold text-base text-white tracking-tight break-words">${p.name}</h3>
+                  ${titleHtml}
                   ${featuredBadge}
                 </div>
                 <span class="inline-flex items-center gap-1 text-xs text-slate-400 shrink-0">
@@ -1222,13 +1414,13 @@
                 ${p.language}
               </span>
 
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-project-name="${p.name}" class="open-modal-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-colors cursor-pointer">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${demoBtn}
+                <button type="button" data-project-name="${p.name}" class="open-modal-btn px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-colors cursor-pointer">
                   ${dict.btn_details}
                 </button>
-                ${demoBtn}
-                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-colors">
-                  <i class="fa-brands fa-github"></i>
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-colors" title="${codeTitle}">
+                  <i class="${codeIcon}"></i>
                   <span>${dict.btn_code}</span>
                 </a>
               </div>
@@ -1262,11 +1454,13 @@
         : "";
 
       const demoHtml = project.site
-        ? `<a href="${project.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
-             <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        ? `<a href="${project.site}" target="_blank" rel="noopener noreferrer" class="site-open-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white shadow-md transition-all">
+             <i class="fa-solid fa-globe"></i>
              <span>${dict.btn_demo}</span>
            </a>`
         : "";
+
+      const codeIcon = project.source === "GitVerse" ? "fa-solid fa-code-branch text-emerald-400" : "fa-brands fa-github";
 
       content.innerHTML = `
         <div class="pr-8">
@@ -1285,7 +1479,7 @@
           <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
             ${demoHtml}
             <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors">
-              <i class="fa-brands fa-github"></i>
+              <i class="${codeIcon}"></i>
               <span>${dict.btn_code}</span>
             </a>
           </div>
@@ -1374,6 +1568,27 @@
           ? "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 transition-colors cursor-pointer"
           : "cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition-colors cursor-pointer";
       });
+      const liveBtn = document.getElementById("liveOnlyToggle");
+      if (liveBtn) {
+        liveBtn.className = onlyLiveSites
+          ? "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 transition-colors cursor-pointer"
+          : "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-emerald-300 border border-emerald-400/25 hover:bg-emerald-500/15 transition-colors cursor-pointer";
+      }
+    }
+
+    function resolveGitHubPagesUrl(repo) {
+      if (repo.homepage && typeof repo.homepage === "string" && repo.homepage.trim()) {
+        const hp = repo.homepage.trim();
+        return /^https?:\/\//i.test(hp) ? hp : `https://${hp}`;
+      }
+      if (repo.has_pages) {
+        const ownerLower = DATA.github.toLowerCase();
+        if (repo.name.toLowerCase() === `${ownerLower}.github.io`) {
+          return `https://${ownerLower}.github.io/`;
+        }
+        return `https://${ownerLower}.github.io/${repo.name}/`;
+      }
+      return null;
     }
 
     async function syncWithGitHub() {
@@ -1387,23 +1602,30 @@
         repos.forEach((repo) => {
           if (!repo || !repo.name || repo.name === "zhr-komapnia-project") return;
           const key = repo.name.toLowerCase();
+          const detectedSite = resolveGitHubPagesUrl(repo);
           const existing = map.get(key);
           if (existing) {
             existing.stars = repo.stargazers_count ?? existing.stars;
             existing.updatedAt = repo.updated_at || null;
-            if (!existing.site && repo.homepage) existing.site = repo.homepage;
+            if (repo.language) {
+              existing.language = repo.language;
+              existing.languageColor = LANG_COLORS[repo.language] || existing.languageColor;
+            }
+            if (detectedSite) {
+              existing.site = detectedSite;
+            }
           } else {
             const lang = repo.language || "HTML";
             allProjects.push({
               name: repo.name,
               url: repo.html_url,
-              site: repo.homepage || null,
+              site: detectedSite,
               language: lang,
               languageColor: LANG_COLORS[lang] || "#94a3b8",
               stars: repo.stargazers_count || 0,
               category: "experiments",
               featured: false,
-              stack: [lang, "GitHub"],
+              stack: [lang, detectedSite ? "GitHub Pages" : "GitHub"],
               updatedAt: repo.updated_at || null,
               description: {
                 ru: repo.description || "Репозиторий на GitHub.",
@@ -1485,10 +1707,19 @@
         });
       });
 
+      const liveOnlyToggle = document.getElementById("liveOnlyToggle");
+      if (liveOnlyToggle) {
+        liveOnlyToggle.addEventListener("click", () => {
+          onlyLiveSites = !onlyLiveSites;
+          updateFilterButtons();
+          renderProjects();
+        });
+      }
+
       const sortSelect = document.getElementById("projectSort");
       if (sortSelect) {
         sortSelect.addEventListener("change", (e) => {
-          currentSort = e.target.value || "featured";
+          currentSort = e.target.value || "demo";
           renderProjects();
         });
       }
